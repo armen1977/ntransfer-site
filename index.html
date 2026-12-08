@@ -3,31 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NTransfer — Официальный междугородний трансфер по Югу России, Крыму, Новым Территориям и всей РФ</title>
-  <meta name="description" content="Индивидуальный междугородний трансфер 24/7: Юг России, Крым, ДНР, ЛНР, Запорожская и Херсонская области, вся РФ. Фиксированная цена до выезда, авто от Стандарт до Минивэн, отчётные документы.">
+  <title>NTransfer — Премиальный междугородний трансфер | Юг России, Крым, Новые Территории, РФ</title>
+  <meta name="description" content="Официальная диспетчерская служба междугороднего трансфера. Индивидуальные поездки 24/7 по Югу России, Крыму, ДНР, ЛНР, Запорожской и Херсонской областям и всей РФ. Фиксированная цена, отчётные документы.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #090d16;
-      --bg-dark-2: #111827;
-      --bg-card-dark: #161f30;
-      --bg-light: #f8fafc;
+      --bg-dark: #070b14;
+      --bg-dark-2: #0f1624;
+      --bg-light: #f6f8fb;
       --bg-white: #ffffff;
-      --text-main: #0f172a;
+      --text-main: #0b1220;
       --text-muted: #475569;
-      --text-light: #e2e8f0;
-      --text-light-muted: #94a3b8;
       --gold: #d4a438;
       --gold-bright: #eab308;
       --gold-hover: #b88922;
       --border: #e2e8f0;
       --border-dark: rgba(255, 255, 255, 0.1);
-      --ok: #15803d;
       --radius: 16px;
-      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 20px rgba(11, 18, 32, 0.05);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,18 +35,16 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, h4, .brand {
-      font-family: 'Manrope', 'Inter', sans-serif;
-    }
+    h1, h2, h3, h4, .brand { font-family: 'Manrope', 'Inter', sans-serif; }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
 
     /* Top Info Strip */
     .topbar {
-      background: #05070c;
+      background: #04060b;
       color: #cbd5e1;
       font-size: 12.5px;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid rgba(255,255,255,0.06);
     }
     .topbar-inner {
@@ -60,12 +54,8 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar-left { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
-    .topbar-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .topbar-left { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .topbar-dot { display: inline-flex; align-items: center; gap: 7px; }
     .topbar-dot::before {
       content: "";
       width: 7px;
@@ -75,10 +65,10 @@
       box-shadow: 0 0 8px #22c55e;
     }
 
-    /* Main Header */
+    /* Header */
     header {
-      background: rgba(9, 13, 22, 0.96);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(14px);
       color: #fff;
       padding: 14px 0;
       position: sticky;
@@ -95,51 +85,43 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--gold-bright), #a16207);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15, #b4831b);
       display: grid;
       place-items: center;
-      color: #090d16;
+      color: #070b14;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 17px;
+      box-shadow: 0 4px 14px rgba(212, 164, 56, 0.35);
     }
     .brand span { color: var(--gold); }
     .nav-links {
       display: flex;
-      gap: 22px;
+      gap: 24px;
       font-size: 14px;
       font-weight: 500;
       color: #cbd5e1;
     }
-    .nav-links a:hover { color: var(--gold); }
-    .header-cta {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .header-phone {
-      text-align: right;
-    }
+    .nav-links a { transition: color 0.15s; }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .header-cta { display: flex; align-items: center; gap: 16px; }
+    .header-phone { text-align: right; }
     .header-phone a {
       display: block;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 16.5px;
       color: #fff;
       letter-spacing: 0.2px;
     }
-    .header-phone span {
-      display: block;
-      font-size: 11px;
-      color: var(--gold);
-    }
+    .header-phone span { display: block; font-size: 11px; color: var(--gold); }
 
     /* Buttons */
     .btn {
@@ -147,7 +129,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 22px;
+      padding: 13px 24px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 15px;
@@ -158,141 +140,131 @@
     }
     .btn:active { transform: translateY(1px); }
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #090d16;
-      box-shadow: 0 8px 24px rgba(212, 164, 56, 0.25);
+      background: linear-gradient(135deg, #facc15, var(--gold));
+      color: #070b14;
+      box-shadow: 0 10px 26px rgba(212, 164, 56, 0.28);
     }
     .btn-gold:hover {
-      background: linear-gradient(135deg, #facc15, var(--gold-hover));
+      background: linear-gradient(135deg, #fde047, var(--gold-hover));
+      box-shadow: 0 12px 30px rgba(212, 164, 56, 0.38);
     }
     .btn-outline-light {
-      background: rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.07);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
     }
     .btn-outline-light:hover {
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.45);
     }
     .btn-outline-dark {
       background: transparent;
       color: var(--text-main);
       border: 1px solid #cbd5e1;
     }
-    .btn-outline-dark:hover {
-      border-color: var(--text-main);
-      background: #f1f5f9;
-    }
-    .btn-sm { padding: 9px 15px; font-size: 13.5px; border-radius: 8px; }
+    .btn-outline-dark:hover { border-color: var(--text-main); background: #f1f5f9; }
+    .btn-sm { padding: 10px 16px; font-size: 13.5px; border-radius: 8px; }
 
-    /* Hero */
+    /* Hero with Executive Photo */
     .hero {
-      background:
-        radial-gradient(circle at 18% 20%, rgba(212, 164, 56, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.08), transparent 40%),
-        linear-gradient(160deg, #090d16 0%, #111827 60%, #0b1120 100%);
-      color: #fff;
-      padding: 56px 0 68px;
       position: relative;
+      color: #fff;
+      padding: 64px 0 76px;
+      background: #070b14 url('hero-bg.jpg') center center / cover no-repeat;
       overflow: hidden;
     }
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      pointer-events: none;
+      background: linear-gradient(
+        100deg,
+        rgba(6, 9, 16, 0.94) 0%,
+        rgba(7, 11, 20, 0.86) 46%,
+        rgba(7, 11, 20, 0.62) 100%
+      );
+      z-index: 1;
     }
     .hero-grid {
       position: relative;
       z-index: 2;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 38px;
+      gap: 42px;
       align-items: center;
     }
     .hero-kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(212, 164, 56, 0.12);
-      border: 1px solid rgba(212, 164, 56, 0.35);
+      background: rgba(212, 164, 56, 0.14);
+      border: 1px solid rgba(212, 164, 56, 0.4);
       color: #fde68a;
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 18px;
+      backdrop-filter: blur(8px);
     }
     h1 {
-      font-size: 40px;
-      line-height: 1.15;
+      font-size: 42px;
+      line-height: 1.13;
       font-weight: 800;
       margin-bottom: 18px;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.5px;
     }
     h1 span { color: var(--gold-bright); }
     .hero-lead {
-      color: #cbd5e1;
-      font-size: 17px;
+      color: #dbe4f0;
+      font-size: 17.5px;
       max-width: 590px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
     .hero-guarantees {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
     .g-item {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(15, 22, 36, 0.72);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
       border-radius: 12px;
-      padding: 13px 14px;
+      padding: 14px 15px;
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
     }
     .g-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: rgba(212, 164, 56, 0.16);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(212, 164, 56, 0.18);
+      border: 1px solid rgba(212, 164, 56, 0.3);
       color: var(--gold-bright);
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 13px;
       flex-shrink: 0;
-      margin-top: 1px;
     }
-    .g-item strong { display: block; font-size: 14px; color: #fff; }
-    .g-item span { display: block; font-size: 12.5px; color: #94a3b8; }
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .g-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .g-item strong { display: block; font-size: 14px; color: #fff; margin-bottom: 2px; }
+    .g-item span { display: block; font-size: 12.5px; color: #cbd5e1; line-height: 1.35; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
     /* Order Form Card */
     .order-card {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.98);
       color: var(--text-main);
       border-radius: 18px;
-      padding: 26px;
+      padding: 28px;
       box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-    .order-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 14px;
+      border-top: 4px solid var(--gold);
     }
     .order-card h2 { font-size: 21px; font-weight: 800; margin-bottom: 4px; }
-    .order-card-sub { font-size: 13.5px; color: var(--text-muted); }
+    .order-card-sub { font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px; }
     .trip-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -304,17 +276,18 @@
     .trip-toggle button {
       border: none;
       background: transparent;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 7px;
       font-size: 13px;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
+      transition: all 0.15s;
     }
     .trip-toggle button.active {
       background: #fff;
       color: var(--text-main);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
     .field { margin-bottom: 12px; }
     .field label {
@@ -337,7 +310,7 @@
     .field input:focus, .field select:focus {
       outline: none;
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 164, 56, 0.2);
+      box-shadow: 0 0 0 3px rgba(212, 164, 56, 0.22);
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .consent {
@@ -350,12 +323,7 @@
     }
     .consent input { margin-top: 3px; accent-color: var(--gold); }
     .consent a { color: #92400e; text-decoration: underline; }
-    .form-note {
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
+    .form-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 10px; }
     .form-status {
       display: none;
       margin-top: 12px;
@@ -372,7 +340,7 @@
     .stats-bar {
       background: #fff;
       border-bottom: 1px solid var(--border);
-      padding: 26px 0;
+      padding: 28px 0;
     }
     .stats-grid {
       display: grid;
@@ -380,75 +348,59 @@
       gap: 18px;
       text-align: center;
     }
-    .stat-num {
-      font-family: 'Manrope', sans-serif;
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
+    .stat-num { font-family: 'Manrope', sans-serif; font-size: 30px; font-weight: 800; color: var(--text-main); }
     .stat-num span { color: var(--gold-hover); }
     .stat-label { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
 
     /* Sections */
-    section { padding: 68px 0; }
-    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 40px; }
+    section { padding: 72px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 42px; }
     .sec-tag {
       display: inline-block;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       color: var(--gold-hover);
       margin-bottom: 8px;
     }
-    .sec-title {
-      font-size: 32px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
+    .sec-title { font-size: 33px; font-weight: 800; line-height: 1.18; margin-bottom: 12px; }
     .sec-sub { color: var(--text-muted); font-size: 16px; }
 
     /* Fleet Cards */
-    .fleet-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
+    .fleet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .fleet-card {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .fleet-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+      box-shadow: 0 18px 36px rgba(11, 18, 32, 0.1);
       border-color: #cbd5e1;
     }
-    .fleet-card.popular {
-      border: 2px solid var(--gold);
-      position: relative;
-    }
+    .fleet-card.popular { border: 2px solid var(--gold); position: relative; }
     .popular-pill {
       position: absolute;
       top: -12px;
       left: 20px;
-      background: var(--gold);
-      color: #090d16;
+      background: linear-gradient(135deg, #facc15, var(--gold));
+      color: #070b14;
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       text-transform: uppercase;
+      z-index: 2;
     }
     .car-visual {
-      height: 160px;
-      background: #f1f5f9;
+      height: 168px;
+      background: #e2e8f0;
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 16px;
@@ -458,18 +410,24 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.35s ease;
     }
+    .fleet-card:hover .car-visual img { transform: scale(1.04); }
     .fleet-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
     .fleet-models { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; min-height: 38px; }
     .fleet-specs {
       display: flex;
-      gap: 12px;
-      font-size: 12.5px;
-      color: #334155;
-      background: #f8fafc;
-      padding: 8px 10px;
-      border-radius: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 14px;
+    }
+    .spec-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 4px 9px;
+      border-radius: 6px;
     }
     .fleet-prices { margin-bottom: 16px; flex-grow: 1; }
     .fp-row {
@@ -481,13 +439,32 @@
     }
     .fp-row strong { color: var(--text-main); font-weight: 800; }
 
-    /* Popular Routes */
+    /* Popular Routes with Class Filter */
     .routes-section { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .routes-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+    .route-filter {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
     }
+    .rf-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .rf-btn.active {
+      background: var(--bg-dark);
+      color: #fff;
+      border-color: var(--bg-dark);
+    }
+    .routes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .route-card {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -501,35 +478,61 @@
       background: #fffbeb;
       border-color: var(--gold);
       transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
     }
-    .route-dir { font-weight: 800; font-size: 15px; margin-bottom: 6px; color: var(--text-main); }
+    .route-dir { font-weight: 800; font-size: 15px; margin-bottom: 5px; color: var(--text-main); }
     .route-meta { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
-    .route-price { font-weight: 800; font-size: 17px; color: #92400e; }
+    .route-price { font-weight: 800; font-size: 18px; color: #92400e; }
     .route-hint { font-size: 11.5px; color: var(--gold-hover); font-weight: 600; margin-top: 4px; }
+
+    /* Executive Standards Dark Section */
+    .exec-section {
+      background: linear-gradient(155deg, #070b14 0%, #0f1624 100%);
+      color: #fff;
+    }
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .exec-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .exec-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(212, 164, 56, 0.15);
+      border: 1px solid rgba(212, 164, 56, 0.3);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+    .exec-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .exec-card h3 { font-size: 17px; margin-bottom: 8px; color: #fff; }
+    .exec-card p { font-size: 13.5px; color: #cbd5e1; }
 
     /* Calculator */
     .calc-wrap {
-      background: var(--bg-dark);
-      color: #fff;
+      background: #fff;
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 36px;
       display: grid;
       grid-template-columns: 1fr 0.9fr;
       gap: 32px;
       align-items: center;
-      box-shadow: var(--shadow-lg);
-    }
-    .calc-wrap .field label { color: #cbd5e1; }
-    .calc-wrap .field input, .calc-wrap .field select {
-      background: #1e293b;
-      border-color: #334155;
-      color: #fff;
+      box-shadow: var(--shadow-sm);
     }
     .calc-summary {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--bg-dark);
+      color: #fff;
       border-radius: 16px;
-      padding: 26px;
+      padding: 28px;
     }
     .calc-total {
       font-family: 'Manrope', sans-serif;
@@ -538,14 +541,10 @@
       color: var(--gold-bright);
       margin: 8px 0 10px;
     }
-    .calc-note { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+    .calc-note { font-size: 13px; color: #cbd5e1; margin-bottom: 22px; }
 
     /* Advantages */
-    .adv-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+    .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .adv-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -567,44 +566,17 @@
     .adv-card h3 { font-size: 17px; margin-bottom: 8px; }
     .adv-card p { font-size: 14px; color: var(--text-muted); }
 
-    /* Steps */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .step-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      position: relative;
-    }
-    .step-badge {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--gold-hover);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .step-box h4 { font-size: 16px; margin-bottom: 6px; }
-    .step-box p { font-size: 13.5px; color: var(--text-muted); }
-
     /* Reviews */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .review-card {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       box-shadow: var(--shadow-sm);
     }
     .stars { color: #eab308; font-size: 15px; letter-spacing: 2px; margin-bottom: 10px; }
-    .review-text { font-size: 14px; color: #334155; margin-bottom: 14px; }
+    .review-text { font-size: 14px; color: #334155; margin-bottom: 16px; }
     .review-author { font-weight: 700; font-size: 14px; }
     .review-route { font-size: 12.5px; color: var(--text-muted); }
 
@@ -614,7 +586,7 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px 20px;
+      padding: 18px 22px;
     }
     .faq-item summary {
       font-weight: 700;
@@ -632,32 +604,29 @@
 
     /* Final CTA */
     .cta-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(135deg, #070b14 0%, #162033 100%);
       color: #fff;
       border-radius: 22px;
-      padding: 40px;
+      padding: 42px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 24px;
       flex-wrap: wrap;
+      border: 1px solid rgba(212, 164, 56, 0.25);
     }
     .cta-banner h2 { font-size: 28px; margin-bottom: 6px; }
     .cta-banner p { color: #cbd5e1; max-width: 560px; }
 
     /* Footer */
     footer {
-      background: #05070c;
+      background: #04060b;
       color: #94a3b8;
-      padding: 44px 0 80px;
+      padding: 48px 0 80px;
       font-size: 13.5px;
       border-top: 1px solid rgba(255,255,255,0.08);
     }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 28px;
-    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
     footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
     footer p { margin-bottom: 8px; }
     footer a { color: #cbd5e1; text-decoration: underline; }
@@ -669,7 +638,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #090d16;
+      background: #070b14;
       border-top: 1px solid rgba(255,255,255,0.14);
       padding: 10px 14px;
       gap: 10px;
@@ -677,40 +646,38 @@
     }
     .mobile-bar a { flex: 1; text-align: center; }
 
-    @media (max-width: 1024px) {
-      .fleet-grid, .routes-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1060px) {
+      .fleet-grid, .routes-grid, .exec-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
     @media (max-width: 820px) {
       .hero-grid, .calc-wrap, .adv-grid, .reviews-grid, .footer-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      h1 { font-size: 30px; }
+      h1 { font-size: 31px; }
       .hero-guarantees { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      .fleet-grid, .routes-grid, .steps-grid { grid-template-columns: 1fr; }
+      .fleet-grid, .routes-grid, .exec-grid { grid-template-columns: 1fr; }
       .header-phone { display: none; }
       .mobile-bar { display: flex; }
-      section { padding: 48px 0; }
+      section { padding: 50px 0; }
       .calc-wrap, .cta-banner { padding: 24px; }
     }
   </style>
 </head>
 <body>
 
-<!-- Top Trust Bar -->
 <div class="topbar">
   <div class="container topbar-inner">
     <div class="topbar-left">
-      <span class="topbar-dot">Диспетчерская на связи 24/7</span>
-      <span>Подача авто от 30 минут</span>
-      <span>Чеки с QR-кодом и документы для командировок</span>
+      <span class="topbar-dot">Диспетчерская работает 24/7</span>
+      <span>Срочная подача от 30 минут</span>
+      <span>Чеки с QR-кодом и БСО для командировок</span>
     </div>
     <div>Юг России • Крым • Новые Территории • Вся РФ</div>
   </div>
 </div>
 
-<!-- Header -->
 <header>
   <div class="container header-inner">
     <a href="#" class="brand">
@@ -719,15 +686,15 @@
     </a>
     <nav class="nav-links">
       <a href="#fleet">Автопарк</a>
-      <a href="#routes">Маршруты</a>
+      <a href="#routes">Маршруты и цены</a>
+      <a href="#standards">Стандарты</a>
       <a href="#calc">Калькулятор</a>
-      <a href="#guarantees">Гарантии</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="header-cta">
       <div class="header-phone">
         <a href="tel:+79397775556">+7 (939) 777-55-56</a>
-        <span>Круглосуточная диспетчерская</span>
+        <span>Прямая линия с диспетчером</span>
       </div>
       <a href="tel:+79397775556" class="btn btn-gold btn-sm">Позвонить</a>
     </div>
@@ -738,34 +705,42 @@
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <div class="hero-kicker">Диспетчерская служба «Голд Юг» • Работаем с 2018 года</div>
-      <h1>Надёжный <span>междугородний трансфер</span> по Югу России, Крыму и Новым Территориям</h1>
-      <p class="hero-lead">Индивидуальная подача автомобиля с опытным водителем от подъезда до нужного адреса. Без попутчиков, пересадок и скрытых доплат в пути.</p>
+      <div class="hero-kicker">Официальный междугородний трансфер «Голд Юг» • С 2018 года</div>
+      <h1>Индивидуальный <span>трансфер бизнес-уровня</span> по Югу России, Крыму и Новым Территориям</h1>
+      <p class="hero-lead">Комфортабельный автомобиль с персональным водителем точно ко времени. Поездка от подъезда до нужного адреса без попутчиков, пересадок и изменения цены в пути.</p>
 
       <div class="hero-guarantees">
         <div class="g-item">
-          <div class="g-icon">₽</div>
+          <div class="g-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
           <div>
             <strong>Фиксированная цена</strong>
-            <span>Называем сумму до выезда, в пути не растёт</span>
+            <span>Называем сумму до выезда, пробки не влияют</span>
           </div>
         </div>
         <div class="g-item">
-          <div class="g-icon">✓</div>
+          <div class="g-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
           <div>
             <strong>Оплата по факту</strong>
             <span>Наличными или переводом после посадки</span>
           </div>
         </div>
         <div class="g-item">
-          <div class="g-icon">✈</div>
+          <div class="g-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
           <div>
-            <strong>Аэропорты и вокзалы</strong>
-            <span>Отслеживаем рейс, ждём при задержке бесплатно</span>
+            <strong>Встреча рейсов и поездов</strong>
+            <span>Отслеживаем прибытие, ждём при задержке бесплатно</span>
           </div>
         </div>
         <div class="g-item">
-          <div class="g-icon">▤</div>
+          <div class="g-icon">
+            <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/></svg>
+          </div>
           <div>
             <strong>Отчётные документы</strong>
             <span>Чек с QR-кодом, БСО и договор для бухгалтерии</span>
@@ -775,18 +750,14 @@
 
       <div class="hero-actions">
         <a href="tel:+79397775556" class="btn btn-gold">Позвонить: +7 (939) 777-55-56</a>
-        <a href="#calc" class="btn btn-outline-light">Калькулятор стоимости</a>
+        <a href="#routes" class="btn btn-outline-light">Популярные маршруты</a>
       </div>
     </div>
 
     <!-- Order Card -->
     <div class="order-card" id="order">
-      <div class="order-card-head">
-        <div>
-          <h2>Рассчитать и заказать трансфер</h2>
-          <p class="order-card-sub">Перезвоним за 5 минут с точной ценой и подбором авто</p>
-        </div>
-      </div>
+      <h2>Рассчитать и забронировать</h2>
+      <p class="order-card-sub">Перезвоним в течение 5 минут и назовём точную стоимость поездки</p>
 
       <div class="trip-toggle" role="tablist">
         <button type="button" class="active" data-trip="В одну сторону">В одну сторону</button>
@@ -796,11 +767,11 @@
       <form id="leadForm">
         <input type="hidden" id="tripType" name="tripType" value="В одну сторону">
         <div class="field">
-          <label for="fromCity">Откуда подать авто</label>
+          <label for="fromCity">Откуда подать автомобиль</label>
           <input id="fromCity" name="from" type="text" placeholder="Город, аэропорт, ж/д вокзал или адрес" required>
         </div>
         <div class="field">
-          <label for="toCity">Куда едем</label>
+          <label for="toCity">Куда направляемся</label>
           <input id="toCity" name="to" type="text" placeholder="Например: Симферополь, Донецк, Краснодар" required>
         </div>
         <div class="row-2">
@@ -826,10 +797,10 @@
           <input type="checkbox" required checked>
           <span>Согласен на обработку персональных данных согласно <a href="privacy.html" target="_blank">Политике конфиденциальности</a>.</span>
         </label>
-        <button type="submit" class="btn btn-gold" style="width: 100%;">Узнать точную цену и забронировать</button>
-        <div class="form-note">Звонок и расчёт бесплатны и ни к чему не обязывают</div>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Получить точный расчёт</button>
+        <div class="form-note">Расчёт бесплатный • Автомобиль подаём точно ко времени</div>
         <div class="form-status" id="formStatus">
-          Заявка принята! Диспетчер уже рассчитывает маршрут и свяжется с Вами в течение 5 минут. Для срочной подачи звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>.
+          Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>.
         </div>
       </form>
     </div>
@@ -841,19 +812,19 @@
   <div class="container stats-grid">
     <div>
       <div class="stat-num">8<span>+</span> лет</div>
-      <div class="stat-label">на междугородних маршрутах</div>
+      <div class="stat-label">опыта на маршрутах Юга и РФ</div>
     </div>
     <div>
       <div class="stat-num">12 400<span>+</span></div>
-      <div class="stat-label">выполненных трансферов</div>
+      <div class="stat-label">успешных междугородних рейсов</div>
     </div>
     <div>
       <div class="stat-num">30–60 <span>мин</span></div>
-      <div class="stat-label">среднее время срочной подачи</div>
+      <div class="stat-label">срочная подача автомобиля</div>
     </div>
     <div>
-      <div class="stat-num">24<span>/</span>7</div>
-      <div class="stat-label">личный контроль диспетчера</div>
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">фиксация цены до посадки</div>
     </div>
   </div>
 </div>
@@ -862,13 +833,12 @@
 <section id="fleet">
   <div class="container">
     <div class="sec-head">
-      <div class="sec-tag">Автопарк и тарифы</div>
-      <h2 class="sec-title">Подберём автомобиль под Вашу задачу</h2>
-      <p class="sec-sub">Все машины проходят техосмотр, подаются чистыми, с кондиционером и свободным багажником. Платные участки дорог считаются отдельно по фактическим тарифам.</p>
+      <div class="sec-tag">Наш автопарк</div>
+      <h2 class="sec-title">Автомобили под любые задачи и бюджет</h2>
+      <p class="sec-sub">Чистый, ухоженный салон с кондиционером и свободным багажником. Платные участки дорог оплачиваются отдельно по фактическим тарифам.</p>
     </div>
 
     <div class="fleet-grid">
-      <!-- Standard -->
       <div class="fleet-card">
         <div class="car-visual">
           <img src="car-standard.jpg" alt="Трансфер класса Стандарт" loading="lazy">
@@ -876,9 +846,9 @@
         <h3>Стандарт</h3>
         <div class="fleet-models">Kia Rio, Hyundai Solaris, VW Polo, Skoda Rapid</div>
         <div class="fleet-specs">
-          <span>До 3–4 чел.</span>
-          <span>•</span>
-          <span>2 чемодана</span>
+          <span class="spec-pill">До 3–4 чел.</span>
+          <span class="spec-pill">2 чемодана</span>
+          <span class="spec-pill">Кондиционер</span>
         </div>
         <div class="fleet-prices">
           <div class="fp-row"><span>По России:</span><strong>от 34 ₽/км</strong></div>
@@ -887,18 +857,17 @@
         <button type="button" class="btn btn-outline-dark btn-sm select-class" data-class="Стандарт">Выбрать Стандарт</button>
       </div>
 
-      <!-- Comfort -->
       <div class="fleet-card popular">
-        <div class="popular-pill">Хит заказов</div>
+        <div class="popular-pill">Выбор клиентов</div>
         <div class="car-visual">
           <img src="car-comfort.jpg" alt="Трансфер класса Комфорт" loading="lazy">
         </div>
         <h3>Комфорт</h3>
         <div class="fleet-models">Toyota Camry, Kia K5, Skoda Octavia, Hyundai Sonata</div>
         <div class="fleet-specs">
-          <span>До 4 чел.</span>
-          <span>•</span>
-          <span>3 чемодана</span>
+          <span class="spec-pill">До 4 чел.</span>
+          <span class="spec-pill">3 чемодана</span>
+          <span class="spec-pill">Климат-контроль</span>
         </div>
         <div class="fleet-prices">
           <div class="fp-row"><span>По России:</span><strong>от 37 ₽/км</strong></div>
@@ -907,7 +876,6 @@
         <button type="button" class="btn btn-gold btn-sm select-class" data-class="Комфорт">Выбрать Комфорт</button>
       </div>
 
-      <!-- Compactvan -->
       <div class="fleet-card">
         <div class="car-visual">
           <img src="car-compactvan.jpg" alt="Трансфер класса Компактвэн" loading="lazy">
@@ -915,9 +883,9 @@
         <h3>Компактвэн</h3>
         <div class="fleet-models">Kia Carens, Opel Zafira, Volkswagen Touran</div>
         <div class="fleet-specs">
-          <span>До 6 чел.</span>
-          <span>•</span>
-          <span>4 чемодана</span>
+          <span class="spec-pill">До 6 чел.</span>
+          <span class="spec-pill">4 чемодана</span>
+          <span class="spec-pill">Семья / группа</span>
         </div>
         <div class="fleet-prices">
           <div class="fp-row"><span>По России:</span><strong>от 52 ₽/км</strong></div>
@@ -926,7 +894,6 @@
         <button type="button" class="btn btn-outline-dark btn-sm select-class" data-class="Компактвэн">Выбрать Компактвэн</button>
       </div>
 
-      <!-- Minivan -->
       <div class="fleet-card">
         <div class="car-visual">
           <img src="car-minivan.jpg" alt="Трансфер класса Минивэн" loading="lazy">
@@ -934,9 +901,9 @@
         <h3>Минивэн</h3>
         <div class="fleet-models">Mercedes V-Class, Hyundai Starex / Staria, Caravelle</div>
         <div class="fleet-specs">
-          <span>До 7–8 чел.</span>
-          <span>•</span>
-          <span>6+ чемоданов</span>
+          <span class="spec-pill">До 7–8 чел.</span>
+          <span class="spec-pill">6+ чемоданов</span>
+          <span class="spec-pill">Бизнес-салон</span>
         </div>
         <div class="fleet-prices">
           <div class="fp-row"><span>По России:</span><strong>от 67 ₽/км</strong></div>
@@ -953,54 +920,61 @@
   <div class="container">
     <div class="sec-head">
       <div class="sec-tag">Популярные направления</div>
-      <h2 class="sec-title">Возим в любую точку Юга, Крыма, НТ и РФ</h2>
-      <p class="sec-sub">Нажмите на нужный маршрут — он сразу подставится в форму заказа, а диспетчер назовёт точную стоимость под Ваш адрес.</p>
+      <h2 class="sec-title">Ориентировочная стоимость по маршрутам</h2>
+      <p class="sec-sub">Выберите класс автомобиля, чтобы увидеть ориентир цены. Нажмите на маршрут — он сразу подставится в форму заказа.</p>
+    </div>
+
+    <div class="route-filter" id="routeFilter">
+      <button type="button" class="rf-btn active" data-rate-rf="34" data-rate-nt="100" data-cls="Стандарт">Стандарт</button>
+      <button type="button" class="rf-btn" data-rate-rf="37" data-rate-nt="120" data-cls="Комфорт">Комфорт</button>
+      <button type="button" class="rf-btn" data-rate-rf="52" data-rate-nt="135" data-cls="Компактвэн">Компактвэн</button>
+      <button type="button" class="rf-btn" data-rate-rf="67" data-rate-nt="150" data-cls="Минивэн">Минивэн</button>
     </div>
 
     <div class="routes-grid">
-      <button type="button" class="route-card" data-from="Ростов-на-Дону" data-to="Симферополь">
+      <button type="button" class="route-card" data-from="Ростов-на-Дону" data-to="Симферополь" data-km-rf="640" data-km-nt="0">
         <div class="route-dir">Ростов-на-Дону → Симферополь</div>
-        <div class="route-meta">~640 км • по трассе М-4 / Таврида</div>
-        <div class="route-price">от 21 700 ₽</div>
+        <div class="route-meta">~640 км • трасса М-4 / Таврида</div>
+        <div class="route-price">от 21 800 ₽</div>
         <div class="route-hint">Выбрать маршрут →</div>
       </button>
-      <button type="button" class="route-card" data-from="Краснодар" data-to="Ялта">
+      <button type="button" class="route-card" data-from="Краснодар" data-to="Ялта" data-km-rf="510" data-km-nt="0">
         <div class="route-dir">Краснодар → Ялта</div>
         <div class="route-meta">~510 км • индивидуальная подача</div>
         <div class="route-price">от 17 300 ₽</div>
         <div class="route-hint">Выбрать маршрут →</div>
       </button>
-      <button type="button" class="route-card" data-from="Ростов-на-Дону" data-to="Донецк">
+      <button type="button" class="route-card" data-from="Ростов-на-Дону" data-to="Донецк" data-km-rf="110" data-km-nt="105">
         <div class="route-dir">Ростов-на-Дону → Донецк</div>
         <div class="route-meta">~215 км • РФ + Новые Территории</div>
-        <div class="route-price">от 14 500 ₽</div>
+        <div class="route-price">от 14 200 ₽</div>
         <div class="route-hint">Выбрать маршрут →</div>
       </button>
-      <button type="button" class="route-card" data-from="Ростов-на-Дону" data-to="Мариуполь">
+      <button type="button" class="route-card" data-from="Ростов-на-Дону" data-to="Мариуполь" data-km-rf="110" data-km-nt="80">
         <div class="route-dir">Ростов-на-Дону → Мариуполь</div>
-        <div class="route-meta">~190 км • быстрая подача 24/7</div>
-        <div class="route-price">от 12 800 ₽</div>
+        <div class="route-meta">~190 км • РФ + Новые Территории</div>
+        <div class="route-price">от 11 700 ₽</div>
         <div class="route-hint">Выбрать маршрут →</div>
       </button>
-      <button type="button" class="route-card" data-from="Сочи (Адлер)" data-to="Краснодар">
+      <button type="button" class="route-card" data-from="Сочи (Адлер)" data-to="Краснодар" data-km-rf="300" data-km-nt="0">
         <div class="route-dir">Сочи (Адлер) → Краснодар</div>
         <div class="route-meta">~300 км • встреча у терминала</div>
         <div class="route-price">от 10 200 ₽</div>
         <div class="route-hint">Выбрать маршрут →</div>
       </button>
-      <button type="button" class="route-card" data-from="Симферополь" data-to="Севастополь">
+      <button type="button" class="route-card" data-from="Симферополь" data-to="Севастополь" data-km-rf="85" data-km-nt="0">
         <div class="route-dir">Симферополь → Севастополь</div>
         <div class="route-meta">~85 км • от вокзала до адреса</div>
-        <div class="route-price">от 3 000 ₽</div>
+        <div class="route-price">от 2 900 ₽</div>
         <div class="route-hint">Выбрать маршрут →</div>
       </button>
-      <button type="button" class="route-card" data-from="Ростов-на-Дону" data-to="Луганск">
+      <button type="button" class="route-card" data-from="Ростов-на-Дону" data-to="Луганск" data-km-rf="130" data-km-nt="80">
         <div class="route-dir">Ростов-на-Дону → Луганск</div>
-        <div class="route-meta">~210 км • опытные водители</div>
-        <div class="route-price">от 14 000 ₽</div>
+        <div class="route-meta">~210 км • РФ + Новые Территории</div>
+        <div class="route-price">от 12 400 ₽</div>
         <div class="route-hint">Выбрать маршрут →</div>
       </button>
-      <button type="button" class="route-card" data-from="Москва" data-to="Ростов-на-Дону">
+      <button type="button" class="route-card" data-from="Москва" data-to="Ростов-на-Дону" data-km-rf="1070" data-km-nt="0">
         <div class="route-dir">Москва → Ростов-на-Дону</div>
         <div class="route-meta">~1 070 км • дальний комфорт-рейс</div>
         <div class="route-price">от 36 400 ₽</div>
@@ -1010,14 +984,55 @@
   </div>
 </section>
 
+<!-- Executive Standards Dark Section -->
+<section id="standards" class="exec-section">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" style="color: var(--gold-bright);">Стандарты качества</div>
+      <h2 class="sec-title" style="color: #fff;">Уровень сервиса, за который нас рекомендуют</h2>
+      <p class="sec-sub" style="color: #cbd5e1;">Работаем с частными пассажирами, семьями с детьми, руководителями и командировочными сотрудниками компаний.</p>
+    </div>
+    <div class="exec-grid">
+      <div class="exec-card">
+        <div class="exec-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Проверенный водительский состав</h3>
+        <p>Только опытные, некурящие водители со стажем межгорода от 5 лет. Заранее сообщаем марку, госномер авто и контакт водителя.</p>
+      </div>
+      <div class="exec-card">
+        <div class="exec-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Точность подачи 24/7</h3>
+        <p>Автомобиль прибывает за 10–15 минут до назначенного времени. Контролируем каждый рейс от посадки до прибытия по адресу.</p>
+      </div>
+      <div class="exec-card">
+        <div class="exec-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+        </div>
+        <h3>Закрывающие документы</h3>
+        <p>Командировочным и организациям выдаём кассовый чек с QR-кодом, БСО и договор для беспроблемной сдачи в бухгалтерию.</p>
+      </div>
+      <div class="exec-card">
+        <div class="exec-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Уверенная работа на НТ</h3>
+        <p>Регулярные рейсы в ДНР, ЛНР, Запорожскую и Херсонскую области, Крым и по всей РФ. Знаем актуальную обстановку и проезд КПП.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Calculator -->
 <section id="calc">
   <div class="container">
     <div class="calc-wrap">
       <div>
-        <div class="sec-tag" style="color: var(--gold-bright);">Прозрачный расчёт</div>
+        <div class="sec-tag">Прозрачный расчёт</div>
         <h2 style="font-size: 30px; margin-bottom: 10px;">Калькулятор стоимости поездки</h2>
-        <p style="color: #cbd5e1; margin-bottom: 22px; font-size: 15px;">Если маршрут проходит через Новые Территории (ДНР, ЛНР, Запорожская, Херсонская обл.), укажите отдельно километраж по РФ до КПП и километраж по НТ.</p>
+        <p style="color: var(--text-muted); margin-bottom: 22px; font-size: 15px;">Если маршрут проходит через Новые Территории, укажите отдельно километраж по РФ до границы и километраж по НТ до точки назначения.</p>
 
         <div class="row-2">
           <div class="field">
@@ -1043,9 +1058,9 @@
       <div class="calc-summary">
         <div style="font-size: 13px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.8px;">Ориентировочная стоимость</div>
         <div class="calc-total" id="calcOut">11 100 ₽</div>
-        <p class="calc-note">Расчёт носит ориентировочный характер без учёта платных участков дорог. Точную сумму с учётом скидки «туда и обратно» назовёт диспетчер.</p>
+        <p class="calc-note">Расчёт ориентировочный без учёта платных участков дорог. Точную финальную цену с учётом скидки «туда и обратно» подтвердит диспетчер.</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="tel:+79397775556" class="btn btn-gold" style="flex: 1;">Зафиксировать по звонку</a>
+          <a href="tel:+79397775556" class="btn btn-gold" style="flex: 1;">Зафиксировать цену</a>
           <a href="#order" class="btn btn-outline-light">Оставить заявку</a>
         </div>
       </div>
@@ -1053,87 +1068,12 @@
   </div>
 </section>
 
-<!-- Advantages -->
-<section id="guarantees">
-  <div class="container">
-    <div class="sec-head">
-      <div class="sec-tag">Почему выбирают нас</div>
-      <h2 class="sec-title">Сервис, на который можно положиться в дальней дороге</h2>
-    </div>
-
-    <div class="adv-grid">
-      <div class="adv-card">
-        <div class="adv-num">01</div>
-        <h3>Прямая работа с диспетчером</h3>
-        <p>Вы общаетесь напрямую с ответственным диспетчером по телефону +7 (939) 777-55-56, без роботов и колл-центров. Личный контроль подачи на всём пути.</p>
-      </div>
-      <div class="adv-card">
-        <div class="adv-num">02</div>
-        <h3>Надёжность на Новых Территориях</h3>
-        <p>Знаем особенности прохождения КПП, дорожную обстановку и безопасные маршруты по ДНР, ЛНР, Запорожской и Херсонской областям и Крыму.</p>
-      </div>
-      <div class="adv-card">
-        <div class="adv-num">03</div>
-        <h3>Проверенные водители</h3>
-        <p>На рейсы выходят только аккуратные, некурящие водители со стажем межгорода от 5 лет. Заранее сообщаем марку, номер авто и телефон водителя.</p>
-      </div>
-      <div class="adv-card">
-        <div class="adv-num">04</div>
-        <h3>Бесплатное ожидание</h3>
-        <p>При встрече в аэропорту или на ж/д вокзале отслеживаем время прибытия. При задержке рейса водитель дождётся без лишних доплат.</p>
-      </div>
-      <div class="adv-card">
-        <div class="adv-num">05</div>
-        <h3>Поездки с детьми и багажом</h3>
-        <p>По предварительному запросу бесплатно установим детское кресло или бустер, поможем с погрузкой крупного багажа.</p>
-      </div>
-      <div class="adv-card">
-        <div class="adv-num">06</div>
-        <h3>Документы для отчётности</h3>
-        <p>Командировочным и организациям предоставляем кассовый чек с QR-кодом, бланк строгой отчётности (БСО) и договор.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- How it works -->
+<!-- Reviews -->
 <section style="background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
   <div class="container">
     <div class="sec-head">
-      <div class="sec-tag">Порядок работы</div>
-      <h2 class="sec-title">От заявки до подачи авто — 4 простых шага</h2>
-    </div>
-    <div class="steps-grid">
-      <div class="step-box">
-        <div class="step-badge">Шаг 1</div>
-        <h4>Звонок или заявка</h4>
-        <p>Указываете маршрут, дату, количество пассажиров и желаемый класс автомобиля.</p>
-      </div>
-      <div class="step-box">
-        <div class="step-badge">Шаг 2</div>
-        <h4>Фиксация цены</h4>
-        <p>Диспетчер за 5 минут считает оптимальный маршрут и называет финальную стоимость.</p>
-      </div>
-      <div class="step-box">
-        <div class="step-badge">Шаг 3</div>
-        <h4>Назначение водителя</h4>
-        <p>Подбираем свободный автомобиль нужного класса и заранее передаём контакты.</p>
-      </div>
-      <div class="step-box">
-        <div class="step-badge">Шаг 4</div>
-        <h4>Комфортная поездка</h4>
-        <p>Водитель подаёт машину точно ко времени и доставляет Вас прямо до адреса.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Reviews -->
-<section>
-  <div class="container">
-    <div class="sec-head">
       <div class="sec-tag">Отзывы пассажиров</div>
-      <h2 class="sec-title">Нам доверяют семьи и командировочные</h2>
+      <h2 class="sec-title">Нам доверяют семьи и деловые пассажиры</h2>
     </div>
     <div class="reviews-grid">
       <div class="review-card">
@@ -1159,44 +1099,44 @@
 </section>
 
 <!-- FAQ -->
-<section id="faq" style="background: #fff; border-top: 1px solid var(--border);">
+<section id="faq">
   <div class="container">
     <div class="sec-head">
       <div class="sec-tag">Частые вопросы</div>
-      <h2 class="sec-title">Ответы перед заказом поездки</h2>
+      <h2 class="sec-title">Важные детали перед поездкой</h2>
     </div>
     <div class="faq-list">
       <details class="faq-item" open>
-        <summary>Может ли цена измениться уже в пути из-за пробок?</summary>
-        <p>Нет. Стоимость трансфера фиксируется диспетчером до начала поездки и не меняется из-за пробок, объездов или времени в пути. Доплата возможна только в одном случае — если Вы сами попросите заехать в дополнительный город или изменить маршрут.</p>
+        <summary>Может ли стоимость поездки измениться в пути из-за пробок?</summary>
+        <p>Нет. Цена трансфера согласовывается и фиксируется диспетчером до выезда. Она не меняется из-за пробок, объездов или времени в пути. Доплата возможна только при изменении маршрута по Вашей инициативе.</p>
       </details>
       <details class="faq-item">
-        <summary>Нужна ли предоплата при бронировании?</summary>
-        <p>На большинство стандартных маршрутов по РФ предоплата не требуется — Вы оплачиваете поездку водителю по факту. При подаче в отдалённые пункты или бронировании минивэна за несколько дней может вноситься небольшая символическая бронь, которая вычитается из общей суммы.</p>
+        <summary>Как происходит оплата и нужна ли предоплата?</summary>
+        <p>На большинство поездок по РФ предоплата не требуется — расчёт производится по факту посадки или прибытия. При заказе минивэна заранее или подаче в отдалённые пункты может вноситься небольшая бронь, которая полностью входит в стоимость поездки.</p>
       </details>
       <details class="faq-item">
-        <summary>Как происходит поездка в Крым и по Новым Территориям?</summary>
-        <p>Рейсы выполняются опытными водителями, которые регулярно работают по направлениям ДНР, ЛНР, Запорожской, Херсонской областей и Крыма. Диспетчер остаётся на связи от момента посадки до прибытия по адресу.</p>
+        <summary>Предоставляете ли детские кресла и можно ли ехать с багажом?</summary>
+        <p>Да, детское кресло или бустер устанавливаем бесплатно — просто предупредите диспетчера при заказе. При большом количестве чемоданов рекомендуем класс Компактвэн или Минивэн.</p>
       </details>
       <details class="faq-item">
-        <summary>Выдаёте ли чеки и документы для командировки?</summary>
-        <p>Да. Предоставляем чек с QR-кодом, БСО и при необходимости договор. Просто предупредите об этом диспетчера при оформлении заказа.</p>
+        <summary>Выдаёте ли чеки и документы для командировочной отчётности?</summary>
+        <p>Да. Предоставляем кассовый чек с QR-кодом, БСО и при необходимости договор. Сообщите об этом при оформлении заказа.</p>
       </details>
     </div>
   </div>
 </section>
 
 <!-- Final CTA -->
-<section>
+<section style="padding-top: 10px;">
   <div class="container">
     <div class="cta-banner">
       <div>
-        <h2>Нужна машина сегодня или на ближайшие даты?</h2>
-        <p>Позвоните диспетчеру прямо сейчас — рассчитаем точную стоимость за 2 минуты и закрепим за Вами подходящий автомобиль.</p>
+        <h2>Планируете поездку сегодня или на конкретную дату?</h2>
+        <p>Позвоните диспетчеру прямо сейчас — рассчитаем оптимальный маршрут за 2 минуты и закрепим за Вами подходящий автомобиль.</p>
       </div>
       <div style="display: flex; gap: 12px; flex-wrap: wrap;">
         <a href="tel:+79397775556" class="btn btn-gold">+7 (939) 777-55-56</a>
-        <a href="#order" class="btn btn-outline-light">Заказать звонок</a>
+        <a href="#order" class="btn btn-outline-light">Оставить заявку</a>
       </div>
     </div>
   </div>
@@ -1224,7 +1164,6 @@
   </div>
 </footer>
 
-<!-- Mobile Sticky Bar -->
 <div class="mobile-bar">
   <a href="tel:+79397775556" class="btn btn-gold btn-sm">Позвонить</a>
   <a href="#order" class="btn btn-outline-light btn-sm">Заказать расчёт</a>
@@ -1247,20 +1186,39 @@
     const carSelect = document.getElementById('carClass');
     document.querySelectorAll('.select-class').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        const cls = btn.getAttribute('data-class');
-        carSelect.value = cls;
+        carSelect.value = btn.getAttribute('data-class');
         document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
         document.getElementById('fromCity').focus();
+      });
+    });
+
+    // Route filter by vehicle class
+    let selectedRouteClass = 'Стандарт';
+    const routeCards = document.querySelectorAll('.route-card');
+    document.querySelectorAll('.rf-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.rf-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        const rf = Number(btn.getAttribute('data-rate-rf'));
+        const nt = Number(btn.getAttribute('data-rate-nt'));
+        selectedRouteClass = btn.getAttribute('data-cls');
+        routeCards.forEach(function (card) {
+          const kmRf = Number(card.getAttribute('data-km-rf'));
+          const kmNt = Number(card.getAttribute('data-km-nt'));
+          const price = Math.round((kmRf * rf + kmNt * nt) / 100) * 100;
+          card.querySelector('.route-price').textContent = 'от ' + price.toLocaleString('ru-RU') + ' ₽';
+        });
       });
     });
 
     // Popular route quick-fill
     const fromInput = document.getElementById('fromCity');
     const toInput = document.getElementById('toCity');
-    document.querySelectorAll('.route-card').forEach(function (card) {
+    routeCards.forEach(function (card) {
       card.addEventListener('click', function () {
         fromInput.value = card.getAttribute('data-from');
         toInput.value = card.getAttribute('data-to');
+        carSelect.value = selectedRouteClass;
         document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
         document.getElementById('phone').focus();
       });
