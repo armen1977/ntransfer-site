@@ -765,6 +765,7 @@
       </div>
 
       <form id="leadForm">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
         <input type="hidden" id="tripType" name="tripType" value="В одну сторону">
         <div class="field">
           <label for="fromCity">Откуда подать автомобиль</label>
@@ -1253,9 +1254,16 @@
 
     const form = document.getElementById('leadForm');
     const statusEl = document.getElementById('formStatus');
-    form.addEventListener('submit', function (e) {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      console.log('Lead payload:', {
+      const origText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправляем заявку...';
+      statusEl.style.display = 'none';
+
+      const payload = {
+        website: form.website.value,
         tripType: form.tripType.value,
         from: form.from.value,
         to: form.to.value,
@@ -1263,8 +1271,35 @@
         carClass: form.carClass.value,
         phone: form.phone.value,
         utm: utm
-      });
-      statusEl.style.display = 'block';
+      };
+
+      try {
+        const res = await fetch('https://api.ntransfer.ru:8445/api/ntransfer-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (res.ok && data.ok) {
+          statusEl.style.background = '#dcfce7';
+          statusEl.style.borderColor = '#86efac';
+          statusEl.style.color = '#14532d';
+          statusEl.innerHTML = 'Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>.';
+          statusEl.style.display = 'block';
+          form.reset();
+        } else {
+          throw new Error('server_error');
+        }
+      } catch (err) {
+        statusEl.style.background = '#fef2f2';
+        statusEl.style.borderColor = '#fecaca';
+        statusEl.style.color = '#991b1b';
+        statusEl.innerHTML = 'Не удалось отправить форму автоматически. Пожалуйста, позвоните диспетчеру напрямую: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>.';
+        statusEl.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origText;
+      }
     });
   })();
 </script>
