@@ -1355,7 +1355,7 @@
 
     renderReviews();
 
-    // Subtle luxury winter snowfall (white + warm gold flakes, lightweight 60fps)
+    // Rich winter snowfall (visible on both dark hero and light sections, 60fps)
     (function initSnow() {
       const canvas = document.getElementById('winterSnow');
       if (!canvas) return;
@@ -1363,19 +1363,21 @@
       let w = canvas.width = window.innerWidth;
       let h = canvas.height = window.innerHeight;
       const isMobile = w < 768;
-      const count = isMobile ? 28 : 58;
+      const count = isMobile ? 75 : 145;
       const flakes = [];
       for (let i = 0; i < count; i++) {
-        const gold = i % 5 === 0;
+        const gold = i % 6 === 0;
+        const big = i % 5 === 0;
         flakes.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 2.4 + 1.1,
-          vy: Math.random() * 0.8 + 0.45,
-          vx: Math.random() * 0.4 - 0.2,
+          r: big ? (Math.random() * 2.5 + 3.2) : (Math.random() * 2.0 + 1.4),
+          vy: big ? (Math.random() * 1.1 + 0.9) : (Math.random() * 0.9 + 0.55),
+          vx: Math.random() * 0.55 - 0.27,
           phase: Math.random() * Math.PI * 2,
-          alpha: gold ? (Math.random() * 0.25 + 0.2) : (Math.random() * 0.42 + 0.2),
-          gold: gold
+          alpha: gold ? (Math.random() * 0.35 + 0.35) : (Math.random() * 0.4 + 0.45),
+          gold: gold,
+          big: big
         });
       }
       window.addEventListener('resize', function () {
@@ -1386,18 +1388,25 @@
         ctx.clearRect(0, 0, w, h);
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
-          f.phase += 0.015;
+          f.phase += 0.018;
           f.y += f.vy;
-          f.x += f.vx + Math.sin(f.phase) * 0.35;
-          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-          if (f.x > w + 6) f.x = -6;
-          if (f.x < -6) f.x = w + 6;
+          f.x += f.vx + Math.sin(f.phase) * 0.5;
+          if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
+          if (f.x > w + 10) f.x = -10;
+          if (f.x < -10) f.x = w + 10;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = f.gold
-            ? 'rgba(250, 204, 21, ' + f.alpha + ')'
-            : 'rgba(255, 255, 255, ' + f.alpha + ')';
-          ctx.fill();
+          if (f.gold) {
+            ctx.fillStyle = 'rgba(234, 179, 8, ' + f.alpha + ')';
+            ctx.fill();
+          } else {
+            ctx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha + ')';
+            ctx.fill();
+            // Subtle cool-ice rim so flakes stay visible over white sections too
+            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = 'rgba(148, 163, 184, ' + (f.alpha * 0.45) + ')';
+            ctx.stroke();
+          }
         }
         requestAnimationFrame(draw);
       }
