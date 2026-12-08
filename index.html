@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTransfer — Междугородний трансфер по Югу России, Крыму, Новым Территориям и всей РФ</title>
+  <meta name="description" content="Заказ междугороднего трансфера по Югу России, Крыму, ДНР, ЛНР, Запорожской и Херсонской областям и всей РФ. Фиксированная цена, авто от Стандарт до Минивэн. Круглосуточно.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --border: #e2e8f0;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: #f8fafc;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+
+    /* Header */
+    header {
+      background: var(--bg);
+      color: #fff;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .brand span { color: #fbbf24; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .phone-link {
+      font-weight: 700;
+      font-size: 16px;
+      color: #fbbf24;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 48px 0 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 36px;
+      line-height: 1.18;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .hero-sub {
+      color: #cbd5e1;
+      font-size: 17px;
+      margin-bottom: 24px;
+    }
+    .hero-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 26px;
+      color: #e2e8f0;
+      font-size: 15px;
+    }
+    .hero-points li::before {
+      content: "✓ ";
+      color: #fbbf24;
+      font-weight: 800;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Form card */
+    .form-card {
+      background: #fff;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .form-card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .form-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .consent {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 14px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .consent input { margin-top: 3px; }
+    .consent a { color: var(--accent-hover); text-decoration: underline; }
+    .form-status {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: var(--ok);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    /* Tariffs */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 6px; }
+    .card .desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; min-height: 38px; }
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-top: 1px solid #f1f5f9;
+      font-size: 14px;
+    }
+    .price-line strong { color: #0f172a; }
+
+    /* Calculator */
+    .calc-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .calc-result {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .calc-sum { font-size: 24px; font-weight: 800; color: #92400e; }
+
+    /* Directions */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .route-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .route-item h4 { font-size: 16px; margin-bottom: 4px; }
+    .route-item p { font-size: 13px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      background: var(--bg);
+      color: #94a3b8;
+      padding: 36px 0;
+      font-size: 13px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+    }
+    footer strong { color: #fff; }
+    footer a { color: #cbd5e1; text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .cards-4, .routes-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand">N<span>TRANSFER</span>.RU</a>
+    <div class="header-actions">
+      <a href="tel:+79397775556" class="phone-link">+7 (939) 777-55-56</a>
+      <a href="tel:+79397775556" class="btn btn-primary">Позвонить 24/7</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">Работаем 24/7 • Подача от 30 минут</div>
+      <h1>Междугородний трансфер по Югу России, Крыму, Новым Территориям и всей РФ</h1>
+      <p class="hero-sub">Индивидуальные поездки от двери до двери без попутчиков и пересадок. Фиксированная стоимость согласовывается до выезда.</p>
+      <ul class="hero-points">
+        <li>Собственный и проверенный парк: Стандарт, Комфорт, Компактвэн, Минивэн</li>
+        <li>Опытные водители, знающие маршруты Юга РФ, Крыма, ДНР, ЛНР, Запорожской и Херсонской областей</li>
+        <li>Встреча в аэропортах и на ж/д вокзалах, поездки «туда и обратно» со скидкой</li>
+        <li>Работаем с частными пассажирами и командировочными (предоставляем отчётные документы)</li>
+      </ul>
+      <div class="hero-cta">
+        <a href="tel:+79397775556" class="btn btn-primary">Позвонить диспетчеру</a>
+        <a href="#calc" class="btn btn-outline">Рассчитать стоимость</a>
+      </div>
+    </div>
+
+    <div class="form-card" id="order">
+      <h2>Заказать трансфер или обратный звонок</h2>
+      <p>Перезвоним в течение 5 минут, уточним детали и назовём точную стоимость поездки.</p>
+      <form id="leadForm">
+        <div class="field">
+          <label for="fromCity">Откуда (город / адрес)</label>
+          <input id="fromCity" name="from" type="text" placeholder="Например: Ростов-на-Дону" required>
+        </div>
+        <div class="field">
+          <label for="toCity">Куда (город / адрес)</label>
+          <input id="toCity" name="to" type="text" placeholder="Например: Симферополь или Донецк" required>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="tripDate">Дата поездки</label>
+            <input id="tripDate" name="date" type="date">
+          </div>
+          <div class="field">
+            <label for="carClass">Класс авто</label>
+            <select id="carClass" name="carClass">
+              <option value="Стандарт">Стандарт</option>
+              <option value="Комфорт" selected>Комфорт</option>
+              <option value="Компактвэн">Компактвэн</option>
+              <option value="Минивэн">Минивэн</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="phone">Ваш телефон</label>
+          <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <label class="consent">
+          <input type="checkbox" required checked>
+          <span>Согласен на обработку персональных данных согласно <a href="privacy.html" target="_blank">Политике конфиденциальности</a>.</span>
+        </label>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Жду звонка с расчётом</button>
+        <div class="form-status" id="formStatus">
+          Заявка принята! Диспетчер уже связывается с Вами по указанному номеру. Если нужно срочно — позвоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="tariffs">
+  <div class="container">
+    <h2 class="section-title">Тарифы на междугородние поездки</h2>
+    <p class="section-sub">Прозрачный расчёт по километражу. Платные участки дорог рассчитываются отдельно по фактическим тарифам.</p>
+    <div class="cards-4">
+      <div class="card">
+        <h3>Стандарт</h3>
+        <div class="desc">До 3–4 пассажиров, базовый багаж (Kia Rio, Hyundai Solaris, VW Polo)</div>
+        <div class="price-line"><span>По России:</span><strong>от 34 ₽/км</strong></div>
+        <div class="price-line"><span>Новые Территории:</span><strong>от 100 ₽/км</strong></div>
+      </div>
+      <div class="card">
+        <h3>Комфорт</h3>
+        <div class="desc">До 4 пассажиров, просторный салон (Toyota Camry, Kia K5, Skoda Octavia)</div>
+        <div class="price-line"><span>По России:</span><strong>от 37 ₽/км</strong></div>
+        <div class="price-line"><span>Новые Территории:</span><strong>от 120 ₽/км</strong></div>
+      </div>
+      <div class="card">
+        <h3>Компактвэн</h3>
+        <div class="desc">До 6 пассажиров, увеличенный багажник (Kia Carens, Opel Zafira)</div>
+        <div class="price-line"><span>По России:</span><strong>от 52 ₽/км</strong></div>
+        <div class="price-line"><span>Новые Территории:</span><strong>от 135 ₽/км</strong></div>
+      </div>
+      <div class="card">
+        <h3>Минивэн</h3>
+        <div class="desc">До 7–8 пассажиров, большой багаж (Hyundai Starex, Mercedes V-Class)</div>
+        <div class="price-line"><span>По России:</span><strong>от 67 ₽/км</strong></div>
+        <div class="price-line"><span>Новые Территории:</span><strong>от 150 ₽/км</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calc" style="background: #f1f5f9;">
+  <div class="container">
+    <h2 class="section-title">Быстрый ориентировочный калькулятор</h2>
+    <p class="section-sub">Прикиньте примерную стоимость поездки. Точную сумму с учётом маршрута и платных дорог подтвердит диспетчер по телефону.</p>
+    <div class="calc-box">
+      <div class="row-2">
+        <div class="field">
+          <label for="kmRf">Километраж по РФ (км)</label>
+          <input id="kmRf" type="number" min="0" value="250">
+        </div>
+        <div class="field">
+          <label for="kmNt">Километраж по Новым Территориям (км)</label>
+          <input id="kmNt" type="number" min="0" value="0">
+        </div>
+      </div>
+      <div class="field">
+        <label for="calcClass">Класс автомобиля</label>
+        <select id="calcClass">
+          <option value="34,100">Стандарт (34 ₽/км РФ • 100 ₽/км НТ)</option>
+          <option value="37,120" selected>Комфорт (37 ₽/км РФ • 120 ₽/км НТ)</option>
+          <option value="52,135">Компактвэн (52 ₽/км РФ • 135 ₽/км НТ)</option>
+          <option value="67,150">Минивэн (67 ₽/км РФ • 150 ₽/км НТ)</option>
+        </select>
+      </div>
+      <div class="calc-result">
+        <div>
+          <div style="font-size: 13px; color: #78350f;">Ориентировочная стоимость:</div>
+          <div class="calc-sum" id="calcOut">9 250 ₽</div>
+        </div>
+        <a href="tel:+79397775556" class="btn btn-primary">Зафиксировать цену по телефону</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="container">
+    <h2 class="section-title">Основные направления</h2>
+    <p class="section-sub">Выполняем рейсы в прямом и обратном направлении, круглосуточно, с подачей к поезду, самолёту или точному адресу.</p>
+    <div class="routes-grid">
+      <div class="route-item">
+        <h4>Юг России</h4>
+        <p>Ростов-на-Дону, Краснодар, Сочи, Адлер, Анапа, Геленджик, Новороссийск, Минеральные Воды, Ставрополь</p>
+      </div>
+      <div class="route-item">
+        <h4>Крым</h4>
+        <p>Симферополь, Севастополь, Ялта, Алушта, Евпатория, Феодосия, Керчь, Джанкой</p>
+      </div>
+      <div class="route-item">
+        <h4>Новые Территории и вся РФ</h4>
+        <p>Донецк, Луганск, Мариуполь, Мелитополь, Бердянск, Геническ, а также Москва, Воронеж, Волгоград и другие города РФ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <p><strong>NTransfer.ru — Диспетчерская служба заказа междугороднего трансфера «Голд Юг»</strong></p>
+      <p style="margin-top: 8px;">Информационно-диспетчерские услуги по подбору автомобиля с водителем для междугородних поездок.</p>
+      <p style="margin-top: 8px;">Реквизиты: ИП / Самозанятый (указать ФИО, ИНН/ОГРНИП перед запуском рекламы)</p>
+    </div>
+    <div>
+      <p><strong>Контакты 24/7:</strong></p>
+      <p style="margin-top: 8px;">Телефон: <a href="tel:+79397775556">+7 (939) 777-55-56</a></p>
+      <p style="margin-top: 8px;"><a href="privacy.html">Политика конфиденциальности</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const kmRf = document.getElementById('kmRf');
+    const kmNt = document.getElementById('kmNt');
+    const calcClass = document.getElementById('calcClass');
+    const calcOut = document.getElementById('calcOut');
+
+    function recalc() {
+      const rf = Math.max(0, Number(kmRf.value) || 0);
+      const nt = Math.max(0, Number(kmNt.value) || 0);
+      const [rateRf, rateNt] = calcClass.value.split(',').map(Number);
+      const total = Math.round(rf * rateRf + nt * rateNt);
+      calcOut.textContent = total.toLocaleString('ru-RU') + ' ₽';
+    }
+    kmRf.addEventListener('input', recalc);
+    kmNt.addEventListener('input', recalc);
+    calcClass.addEventListener('change', recalc);
+    recalc();
+
+    // Capture UTM params for future backend webhook integration
+    const params = new URLSearchParams(window.location.search);
+    const utm = {
+      source: params.get('utm_source') || '',
+      medium: params.get('utm_medium') || '',
+      campaign: params.get('utm_campaign') || '',
+      term: params.get('utm_term') || ''
+    };
+
+    const form = document.getElementById('leadForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Backend webhook URL will be connected here after endpoint setup
+      console.log('Lead payload:', {
+        from: form.from.value,
+        to: form.to.value,
+        date: form.date.value,
+        carClass: form.carClass.value,
+        phone: form.phone.value,
+        utm: utm
+      });
+      statusEl.style.display = 'block';
+    });
+  })();
+</script>
+</body>
+</html>
