@@ -117,11 +117,12 @@
     .header-phone a {
       display: block;
       font-weight: 800;
-      font-size: 16.5px;
+      font-size: 15.5px;
       color: #fff;
       letter-spacing: 0.2px;
+      line-height: 1.3;
     }
-    .header-phone span { display: block; font-size: 11px; color: var(--gold); }
+    .header-phone span { display: block; font-size: 11px; color: var(--gold); margin-top: 2px; }
 
     /* Buttons */
     .btn {
@@ -694,7 +695,8 @@
     <div class="header-cta">
       <div class="header-phone">
         <a href="tel:+79397775556">+7 (939) 777-55-56</a>
-        <span>Прямая линия с диспетчером</span>
+        <a href="tel:+79491585492">+7 (949) 158-54-92</a>
+        <span>Диспетчерская 24/7 • РФ и ДНР</span>
       </div>
       <a href="tel:+79397775556" class="btn btn-gold btn-sm">Позвонить</a>
     </div>
@@ -749,8 +751,8 @@
       </div>
 
       <div class="hero-actions">
-        <a href="tel:+79397775556" class="btn btn-gold">Позвонить: +7 (939) 777-55-56</a>
-        <a href="#routes" class="btn btn-outline-light">Популярные маршруты</a>
+        <a href="tel:+79397775556" class="btn btn-gold">РФ: +7 (939) 777-55-56</a>
+        <a href="tel:+79491585492" class="btn btn-outline-light">ДНР: +7 (949) 158-54-92</a>
       </div>
     </div>
 
@@ -801,7 +803,7 @@
         <button type="submit" class="btn btn-gold" style="width: 100%;">Получить точный расчёт</button>
         <div class="form-note">Расчёт бесплатный • Автомобиль подаём точно ко времени</div>
         <div class="form-status" id="formStatus">
-          Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>.
+          Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a> или <a href="tel:+79491585492" style="text-decoration: underline;">+7 (949) 158-54-92</a>.
         </div>
       </form>
     </div>
@@ -1075,7 +1077,7 @@
     <div class="sec-head" style="margin-bottom: 24px;">
       <div class="sec-tag">Отзывы пассажиров</div>
       <h2 class="sec-title">Нам доверяют семьи и деловые пассажиры</h2>
-      <p class="sec-sub">Средняя оценка <strong>4.9 ★</strong> на основе <strong>88 подтверждённых поездок</strong> по Югу России, Крыму и Новым Территориям.</p>
+      <p class="sec-sub">Впечатления пассажиров о поездках по Югу России, Крыму и Новым Территориям.</p>
     </div>
     <div class="route-filter" id="reviewFilter" style="margin-bottom: 24px;">
       <button type="button" class="rf-btn active" data-rev-reg="all">Все (88)</button>
@@ -1128,6 +1130,7 @@
       </div>
       <div style="display: flex; gap: 12px; flex-wrap: wrap;">
         <a href="tel:+79397775556" class="btn btn-gold">+7 (939) 777-55-56</a>
+        <a href="tel:+79491585492" class="btn btn-outline-light">+7 (949) 158-54-92</a>
         <a href="#order" class="btn btn-outline-light">Оставить заявку</a>
       </div>
     </div>
@@ -1144,7 +1147,8 @@
     </div>
     <div>
       <h4>Контакты 24/7</h4>
-      <p>Телефон: <a href="tel:+79397775556">+7 (939) 777-55-56</a></p>
+      <p>Телефон (РФ): <a href="tel:+79397775556">+7 (939) 777-55-56</a></p>
+      <p>Телефон (ДНР): <a href="tel:+79491585492">+7 (949) 158-54-92</a></p>
       <p>Режим работы: круглосуточно, без выходных</p>
       <p><a href="privacy.html">Политика конфиденциальности</a></p>
     </div>
@@ -1275,7 +1279,7 @@
           statusEl.style.background = '#dcfce7';
           statusEl.style.borderColor = '#86efac';
           statusEl.style.color = '#14532d';
-          statusEl.innerHTML = 'Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>.';
+          statusEl.innerHTML = 'Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a> или <a href="tel:+79491585492" style="text-decoration: underline;">+7 (949) 158-54-92</a>.';
           statusEl.style.display = 'block';
           form.reset();
         } else {
@@ -1285,7 +1289,7 @@
         statusEl.style.background = '#fef2f2';
         statusEl.style.borderColor = '#fecaca';
         statusEl.style.color = '#991b1b';
-        statusEl.innerHTML = 'Не удалось отправить форму автоматически. Пожалуйста, позвоните диспетчеру напрямую: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>.';
+        statusEl.innerHTML = 'Не удалось отправить форму автоматически. Пожалуйста, позвоните диспетчеру напрямую: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a> или <a href="tel:+79491585492" style="text-decoration: underline;">+7 (949) 158-54-92</a>.';
         statusEl.style.display = 'block';
       } finally {
         submitBtn.disabled = false;
