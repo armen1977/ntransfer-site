@@ -8,6 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(114975540, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+  </script>
+  <!-- /Yandex.Metrika counter -->
   <style>
     :root {
       --bg-dark: #070b14;
@@ -719,7 +729,7 @@
   <div class="container hero-grid">
     <div>
       <div class="hero-kicker">Официальный междугородний трансфер «Голд Юг» • С 2018 года</div>
-      <h1>Индивидуальный <span>трансфер бизнес-уровня</span> по Югу России, Крыму и Новым Территориям</h1>
+      <h1>Индивидуальный <span>трансфер бизнес-уровня</span> по всей России, Югу, Крыму и Новым Территориям</h1>
       <p class="hero-lead">Комфортабельный автомобиль с персональным водителем точно ко времени. Поездка от подъезда до нужного адреса без попутчиков, пересадок и изменения цены в пути.</p>
 
       <div class="hero-guarantees">
@@ -1279,6 +1289,7 @@
         utm: utm
       };
 
+      if (typeof ym === 'function') { ym(114975540, 'reachGoal', 'lead_submit'); }
       try {
         const res = await fetch('https://api.ntransfer.ru:8445/api/ntransfer-lead', {
           method: 'POST',
@@ -1345,15 +1356,36 @@
         revRegion = btn.getAttribute('data-rev-reg');
         revLimit = 6;
         renderReviews();
+
+    // Track phone clicks in Yandex.Metrika
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof ym === 'function') { ym(114975540, 'reachGoal', 'call_click'); }
+      });
+    });
       });
     });
 
     loadMoreBtn.addEventListener('click', function () {
       revLimit += 12;
       renderReviews();
+
+    // Track phone clicks in Yandex.Metrika
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof ym === 'function') { ym(114975540, 'reachGoal', 'call_click'); }
+      });
+    });
     });
 
     renderReviews();
+
+    // Track phone clicks in Yandex.Metrika
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof ym === 'function') { ym(114975540, 'reachGoal', 'call_click'); }
+      });
+    });
 
     // Rich winter snowfall (visible on both dark hero and light sections, 60fps)
     (function initSnow() {
