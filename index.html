@@ -316,7 +316,7 @@
       color: var(--text-main);
       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
-    .field { margin-bottom: 12px; }
+    .field { margin-bottom: 12px; position: relative; }
     .field label {
       display: block;
       font-size: 12.5px;
@@ -673,6 +673,78 @@
     }
     .mobile-bar a { flex: 1; text-align: center; }
 
+    /* City & Address Autocomplete */
+    .ac-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(11, 18, 32, 0.22);
+      max-height: 260px;
+      overflow-y: auto;
+      z-index: 90;
+      display: none;
+    }
+    .ac-list.open { display: block; }
+    .ac-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.35;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: left;
+    }
+    .ac-item:last-child { border-bottom: none; }
+    .ac-item:hover, .ac-item.active { background: #fffbeb; }
+    .ac-name { flex: 1; min-width: 0; }
+    .ac-name small { display: block; font-size: 11.5px; color: #64748b; margin-top: 1px; }
+    .ac-name mark { background: #fef08a; color: #0b1220; padding: 0 2px; border-radius: 3px; font-weight: 700; }
+    .ac-reg {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ac-reg.nt { background: #fef3c7; color: #92400e; }
+    .ac-hint {
+      padding: 8px 13px;
+      font-size: 11.5px;
+      color: #64748b;
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
+    }
+    .order-est {
+      display: none;
+      margin: -2px 0 12px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .calc-route-info {
+      font-size: 13px;
+      color: #fde68a;
+      margin-bottom: 12px;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
     @media (max-width: 1060px) {
       .fleet-grid, .routes-grid, .exec-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
@@ -814,12 +886,15 @@
         <input type="hidden" id="tripType" name="tripType" value="В одну сторону">
         <div class="field">
           <label for="fromCity">Откуда подать автомобиль</label>
-          <input id="fromCity" name="from" type="text" placeholder="Город, аэропорт, ж/д вокзал или адрес" required>
+          <input id="fromCity" name="from" type="text" placeholder="Город, улица, аэропорт или вокзал..." autocomplete="off" required>
+          <div class="ac-list" id="fromCityAc"></div>
         </div>
         <div class="field">
           <label for="toCity">Куда направляемся</label>
-          <input id="toCity" name="to" type="text" placeholder="Например: Симферополь, Донецк, Краснодар" required>
+          <input id="toCity" name="to" type="text" placeholder="Город или адрес, напр. Симферополь, Донецк" autocomplete="off" required>
+          <div class="ac-list" id="toCityAc"></div>
         </div>
+        <div class="order-est" id="orderEst"></div>
         <div class="row-2">
           <div class="field">
             <label for="tripDate">Дата поездки</label>
@@ -1078,7 +1153,20 @@
       <div>
         <div class="sec-tag">Прозрачный расчёт</div>
         <h2 style="font-size: 30px; margin-bottom: 10px;">Калькулятор стоимости поездки</h2>
-        <p style="color: var(--text-muted); margin-bottom: 22px; font-size: 15px;">Если маршрут проходит через Новые Территории, укажите отдельно километраж по РФ до границы и километраж по НТ до точки назначения.</p>
+        <p style="color: var(--text-muted); margin-bottom: 18px; font-size: 15px;">Начните вводить город или улицу «Откуда» и «Куда» — калькулятор сам подставит километраж по РФ и Новым Территориям. При желании километры можно подправить вручную.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="calcFrom">Откуда</label>
+            <input id="calcFrom" type="text" placeholder="Начните вводить, напр. Ростов..." autocomplete="off">
+            <div class="ac-list" id="calcFromAc"></div>
+          </div>
+          <div class="field">
+            <label for="calcTo">Куда</label>
+            <input id="calcTo" type="text" placeholder="Начните вводить, напр. Донецк..." autocomplete="off">
+            <div class="ac-list" id="calcToAc"></div>
+          </div>
+        </div>
 
         <div class="row-2">
           <div class="field">
@@ -1104,10 +1192,11 @@
       <div class="calc-summary">
         <div style="font-size: 13px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.8px;">Ориентировочная стоимость</div>
         <div class="calc-total" id="calcOut">11 100 ₽</div>
+        <div class="calc-route-info" id="calcRouteInfo"></div>
         <p class="calc-note">Расчёт ориентировочный без учёта платных участков дорог. Точную финальную цену с учётом скидки «туда и обратно» подтвердит диспетчер.</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <a href="tel:+79397775556" class="btn btn-gold" style="flex: 1;">Зафиксировать цену</a>
-          <a href="#order" class="btn btn-outline-light">Оставить заявку</a>
+          <a href="#order" class="btn btn-outline-light" id="calcToOrder">Оставить заявку</a>
         </div>
       </div>
     </div>
@@ -1261,24 +1350,722 @@
       });
     });
 
-    // Popular route quick-fill
+    // Cities, Airports, Stations & Hybrid Street Autocomplete + Auto-Distance Calculator
+    const CITIES = [
+      // Юг РФ и Кавказ
+      { n: 'Ростов-на-Дону', r: 'Юг РФ', z: 'rf', lat: 47.2357, lon: 39.7015, a: 'ростов рнд рдн' },
+      { n: 'Аэропорт Платов (Ростов)', r: 'Аэропорт • Юг РФ', z: 'rf', lat: 47.4939, lon: 39.9247, a: 'платов ростов аэропорт rov' },
+      { n: 'Ж/д вокзал Ростов-Главный', r: 'Вокзал • Юг РФ', z: 'rf', lat: 47.2194, lon: 39.6908, a: 'ростов вокзал жд главный' },
+      { n: 'Таганрог', r: 'Юг РФ', z: 'rf', lat: 47.2362, lon: 38.8969, a: 'таган' },
+      { n: 'Шахты', r: 'Юг РФ', z: 'rf', lat: 47.7091, lon: 40.2144, a: '' },
+      { n: 'Новочеркасск', r: 'Юг РФ', z: 'rf', lat: 47.4220, lon: 40.0937, a: '' },
+      { n: 'Волгодонск', r: 'Юг РФ', z: 'rf', lat: 47.5136, lon: 42.1514, a: '' },
+      { n: 'Каменск-Шахтинский', r: 'Юг РФ', z: 'rf', lat: 48.3167, lon: 40.2667, a: 'каменск' },
+      { n: 'Миллерово', r: 'Юг РФ', z: 'rf', lat: 48.9228, lon: 40.3983, a: '' },
+      { n: 'Батайск', r: 'Юг РФ', z: 'rf', lat: 47.1397, lon: 39.7518, a: '' },
+      { n: 'Азов', r: 'Юг РФ', z: 'rf', lat: 47.1072, lon: 39.4167, a: '' },
+      { n: 'Донецк (Ростовская обл.)', r: 'Юг РФ', z: 'rf', lat: 48.3389, lon: 39.9619, a: 'донецк рф ростовская' },
+      { n: 'Краснодар', r: 'Юг РФ', z: 'rf', lat: 45.0355, lon: 38.9753, a: 'крд' },
+      { n: 'Аэропорт Краснодар (Пашковский)', r: 'Аэропорт • Юг РФ', z: 'rf', lat: 45.0347, lon: 39.1705, a: 'пашковский аэропорт краснодар krr' },
+      { n: 'Сочи', r: 'Юг РФ', z: 'rf', lat: 43.5855, lon: 39.7231, a: 'сочи центр' },
+      { n: 'Сочи (Адлер)', r: 'Юг РФ', z: 'rf', lat: 43.4289, lon: 39.9238, a: 'адлер сочи аэропорт' },
+      { n: 'Аэропорт Сочи (Адлер)', r: 'Аэропорт • Юг РФ', z: 'rf', lat: 43.4499, lon: 39.9566, a: 'адлер аэропорт сочи aer сириус' },
+      { n: 'Красная Поляна (Сочи)', r: 'Юг РФ', z: 'rf', lat: 43.6790, lon: 40.2053, a: 'роза хутор эстосадок поляна' },
+      { n: 'Анапа', r: 'Юг РФ', z: 'rf', lat: 44.8949, lon: 37.3162, a: 'витязево' },
+      { n: 'Аэропорт Анапа (Витязево)', r: 'Аэропорт • Юг РФ', z: 'rf', lat: 45.0021, lon: 37.3473, a: 'витязево анапа аэропорт aaq' },
+      { n: 'Геленджик', r: 'Юг РФ', z: 'rf', lat: 44.5610, lon: 38.0771, a: 'кабардинка дивноморское' },
+      { n: 'Новороссийск', r: 'Юг РФ', z: 'rf', lat: 44.7239, lon: 37.7689, a: 'нврск' },
+      { n: 'Туапсе', r: 'Юг РФ', z: 'rf', lat: 44.0953, lon: 39.0736, a: 'джубга лермонтово' },
+      { n: 'Лазаревское (Сочи)', r: 'Юг РФ', z: 'rf', lat: 43.9114, lon: 39.3275, a: 'сочи лазаревское' },
+      { n: 'Ейск', r: 'Юг РФ', z: 'rf', lat: 46.7114, lon: 38.2739, a: 'должанская' },
+      { n: 'Армавир', r: 'Юг РФ', z: 'rf', lat: 44.9892, lon: 41.1234, a: '' },
+      { n: 'Тихорецк', r: 'Юг РФ', z: 'rf', lat: 45.8549, lon: 40.1253, a: '' },
+      { n: 'Темрюк', r: 'Юг РФ', z: 'rf', lat: 45.2711, lon: 37.3867, a: 'голубицкая' },
+      { n: 'Тамань', r: 'Юг РФ', z: 'rf', lat: 45.2111, lon: 36.7167, a: '' },
+      { n: 'Кропоткин', r: 'Юг РФ', z: 'rf', lat: 45.4375, lon: 40.5756, a: 'кавказская' },
+      { n: 'Минеральные Воды', r: 'Кавказ • Юг РФ', z: 'rf', lat: 44.2103, lon: 43.1353, a: 'минводы кмв мрв' },
+      { n: 'Аэропорт Минеральные Воды', r: 'Аэропорт • Кавказ', z: 'rf', lat: 44.2251, lon: 43.0819, a: 'минводы аэропорт mrv' },
+      { n: 'Пятигорск', r: 'Кавказ • Юг РФ', z: 'rf', lat: 44.0486, lon: 43.0594, a: 'кмв' },
+      { n: 'Кисловодск', r: 'Кавказ • Юг РФ', z: 'rf', lat: 43.9133, lon: 42.7208, a: 'кмв' },
+      { n: 'Ессентуки', r: 'Кавказ • Юг РФ', z: 'rf', lat: 44.0444, lon: 42.8606, a: 'кмв' },
+      { n: 'Ставрополь', r: 'Юг РФ', z: 'rf', lat: 45.0428, lon: 41.9734, a: 'ств' },
+      { n: 'Невинномысск', r: 'Юг РФ', z: 'rf', lat: 44.6378, lon: 41.9431, a: '' },
+      { n: 'Майкоп', r: 'Юг РФ', z: 'rf', lat: 44.6098, lon: 40.1006, a: 'адыгея лаго-наки' },
+      { n: 'Владикавказ', r: 'Кавказ', z: 'rf', lat: 43.0205, lon: 44.6819, a: 'верхний ларс осетия' },
+      { n: 'Нальчик', r: 'Кавказ', z: 'rf', lat: 43.4853, lon: 43.6071, a: 'эльбрус' },
+      { n: 'Грозный', r: 'Кавказ', z: 'rf', lat: 43.3178, lon: 45.6986, a: '' },
+      { n: 'Махачкала', r: 'Кавказ', z: 'rf', lat: 42.9849, lon: 47.5047, a: 'дагестан дербент каспийск' },
+      { n: 'Черкесск', r: 'Кавказ', z: 'rf', lat: 44.2269, lon: 42.0468, a: 'архыз домбай' },
+      { n: 'Элиста', r: 'Юг РФ', z: 'rf', lat: 46.3078, lon: 44.2558, a: 'калмыкия' },
+      { n: 'Астрахань', r: 'Юг РФ', z: 'rf', lat: 46.3497, lon: 48.0408, a: '' },
+      { n: 'Волгоград', r: 'Юг РФ', z: 'rf', lat: 48.7080, lon: 44.5133, a: 'влг' },
+      { n: 'Волжский', r: 'Юг РФ', z: 'rf', lat: 48.7858, lon: 44.7797, a: '' },
+
+      // Крым
+      { n: 'Симферополь', r: 'Крым', z: 'rf', lat: 44.9521, lon: 34.1024, a: 'симф крым' },
+      { n: 'Ж/д вокзал Симферополь', r: 'Вокзал • Крым', z: 'rf', lat: 44.9617, lon: 34.0823, a: 'симферополь вокзал жд' },
+      { n: 'Севастополь', r: 'Крым', z: 'rf', lat: 44.6167, lon: 33.5254, a: 'севас балаклава' },
+      { n: 'Ялта', r: 'Крым', z: 'rf', lat: 44.4952, lon: 34.1663, a: 'юбк ливадия' },
+      { n: 'Алушта', r: 'Крым', z: 'rf', lat: 44.6764, lon: 34.4100, a: 'утес' },
+      { n: 'Евпатория', r: 'Крым', z: 'rf', lat: 45.1904, lon: 33.3669, a: 'заозерное' },
+      { n: 'Керчь', r: 'Крым', z: 'rf', lat: 45.3562, lon: 36.4674, a: 'крымский мост' },
+      { n: 'Феодосия', r: 'Крым', z: 'rf', lat: 45.0319, lon: 35.3824, a: 'приморский береговое' },
+      { n: 'Судак', r: 'Крым', z: 'rf', lat: 44.8505, lon: 34.9762, a: 'новый свет' },
+      { n: 'Джанкой', r: 'Крым', z: 'rf', lat: 45.7092, lon: 34.3933, a: 'вокзал джанкой' },
+      { n: 'Армянск', r: 'Крым', z: 'rf', lat: 46.1073, lon: 33.6933, a: 'перекоп' },
+      { n: 'Бахчисарай', r: 'Крым', z: 'rf', lat: 44.7528, lon: 33.8608, a: '' },
+      { n: 'Саки', r: 'Крым', z: 'rf', lat: 45.1336, lon: 33.6003, a: 'новофедоровка' },
+      { n: 'Красноперекопск', r: 'Крым', z: 'rf', lat: 45.9553, lon: 33.7919, a: '' },
+      { n: 'Коктебель', r: 'Крым', z: 'rf', lat: 44.9600, lon: 35.2419, a: '' },
+      { n: 'Алупка', r: 'Крым', z: 'rf', lat: 44.4197, lon: 34.0431, a: 'симеиз кореиз' },
+      { n: 'Форос', r: 'Крым', z: 'rf', lat: 44.3917, lon: 33.7867, a: '' },
+      { n: 'Гурзуф', r: 'Крым', z: 'rf', lat: 44.5447, lon: 34.2839, a: 'артек' },
+      { n: 'Черноморское', r: 'Крым', z: 'rf', lat: 45.5056, lon: 32.6994, a: 'оленевка тарханкут' },
+
+      // Новые Территории (ДНР, ЛНР, Запорожская и Херсонская области)
+      { n: 'Донецк', r: 'Новые Территории', z: 'nt', lat: 48.0159, lon: 37.8028, a: 'днр' },
+      { n: 'Макеевка', r: 'Новые Территории', z: 'nt', lat: 48.0478, lon: 37.9258, a: 'днр' },
+      { n: 'Мариуполь', r: 'Новые Территории', z: 'nt', lat: 47.0971, lon: 37.5434, a: 'днр мелекино' },
+      { n: 'Горловка', r: 'Новые Территории', z: 'nt', lat: 48.3069, lon: 38.0535, a: 'днр' },
+      { n: 'Енакиево', r: 'Новые Территории', z: 'nt', lat: 48.2314, lon: 38.2114, a: 'днр' },
+      { n: 'Харцызск', r: 'Новые Территории', z: 'nt', lat: 48.0428, lon: 38.1442, a: 'днр' },
+      { n: 'Волноваха', r: 'Новые Территории', z: 'nt', lat: 47.5964, lon: 37.4936, a: 'днр' },
+      { n: 'Новоазовск', r: 'Новые Территории', z: 'nt', lat: 47.1144, lon: 38.0819, a: 'днр седово' },
+      { n: 'Шахтёрск', r: 'Новые Территории', z: 'nt', lat: 48.0469, lon: 38.4586, a: 'днр' },
+      { n: 'Торез (Чистяково)', r: 'Новые Территории', z: 'nt', lat: 48.0217, lon: 38.6264, a: 'чистяково торез днр' },
+      { n: 'Снежное', r: 'Новые Территории', z: 'nt', lat: 48.0258, lon: 38.7656, a: 'днр саур' },
+      { n: 'Амвросиевка', r: 'Новые Территории', z: 'nt', lat: 47.7917, lon: 38.4756, a: 'днр успенка' },
+      { n: 'Докучаевск', r: 'Новые Территории', z: 'nt', lat: 47.7528, lon: 37.6744, a: 'днр' },
+      { n: 'Ясиноватая', r: 'Новые Территории', z: 'nt', lat: 48.1278, lon: 37.8625, a: 'днр' },
+      { n: 'Дебальцево', r: 'Новые Территории', z: 'nt', lat: 48.3422, lon: 38.4075, a: 'днр' },
+      { n: 'Луганск', r: 'Новые Территории', z: 'nt', lat: 48.5740, lon: 39.3078, a: 'лнр' },
+      { n: 'Алчевск', r: 'Новые Территории', z: 'nt', lat: 48.4772, lon: 38.7978, a: 'лнр' },
+      { n: 'Краснодон (Сорокино)', r: 'Новые Территории', z: 'nt', lat: 48.2994, lon: 39.7347, a: 'сорокино лнр изварино' },
+      { n: 'Свердловск (Должанск)', r: 'Новые Территории', z: 'nt', lat: 48.0789, lon: 39.6542, a: 'должанск лнр' },
+      { n: 'Ровеньки', r: 'Новые Территории', z: 'nt', lat: 48.0711, lon: 39.3739, a: 'лнр' },
+      { n: 'Антрацит', r: 'Новые Территории', z: 'nt', lat: 48.1192, lon: 39.0900, a: 'лнр' },
+      { n: 'Красный Луч (Хрустальный)', r: 'Новые Территории', z: 'nt', lat: 48.1333, lon: 38.9167, a: 'хрустальный лнр' },
+      { n: 'Стаханов (Кадиевка)', r: 'Новые Территории', z: 'nt', lat: 48.5681, lon: 38.6586, a: 'кадиевка лнр' },
+      { n: 'Северодонецк', r: 'Новые Территории', z: 'nt', lat: 48.9483, lon: 38.4933, a: 'лнр' },
+      { n: 'Лисичанск', r: 'Новые Территории', z: 'nt', lat: 48.9172, lon: 38.4314, a: 'лнр' },
+      { n: 'Рубежное', r: 'Новые Территории', z: 'nt', lat: 49.0108, lon: 38.3789, a: 'лнр' },
+      { n: 'Старобельск', r: 'Новые Территории', z: 'nt', lat: 49.2775, lon: 38.9117, a: 'лнр' },
+      { n: 'Мелитополь', r: 'Новые Территории', z: 'nt', lat: 46.8419, lon: 35.3653, a: 'запорожская' },
+      { n: 'Бердянск', r: 'Новые Территории', z: 'nt', lat: 46.7556, lon: 36.7989, a: 'запорожская' },
+      { n: 'Энергодар', r: 'Новые Территории', z: 'nt', lat: 47.4989, lon: 34.6558, a: 'запорожская' },
+      { n: 'Токмак', r: 'Новые Территории', z: 'nt', lat: 47.2514, lon: 35.7069, a: 'запорожская' },
+      { n: 'Васильевка', r: 'Новые Территории', z: 'nt', lat: 47.4367, lon: 35.2756, a: 'запорожская' },
+      { n: 'Пологи', r: 'Новые Территории', z: 'nt', lat: 47.4847, lon: 36.2536, a: 'запорожская' },
+      { n: 'Кирилловка', r: 'Новые Территории', z: 'nt', lat: 46.3736, lon: 35.3686, a: 'запорожская море' },
+      { n: 'Приморск', r: 'Новые Территории', z: 'nt', lat: 46.7317, lon: 36.3458, a: 'запорожская' },
+      { n: 'Днепрорудное', r: 'Новые Территории', z: 'nt', lat: 47.3817, lon: 34.9858, a: 'запорожская' },
+      { n: 'Геническ', r: 'Новые Территории', z: 'nt', lat: 46.1767, lon: 34.8025, a: 'арабатская стрелка херсонская' },
+      { n: 'Новая Каховка', r: 'Новые Территории', z: 'nt', lat: 46.7511, lon: 33.3606, a: 'каховка херсонская' },
+      { n: 'Скадовск', r: 'Новые Территории', z: 'nt', lat: 46.1156, lon: 32.9125, a: 'херсонская лазурное' },
+      { n: 'Чаплинка', r: 'Новые Территории', z: 'nt', lat: 46.3653, lon: 33.5419, a: 'херсонская' },
+      { n: 'Алёшки', r: 'Новые Территории', z: 'nt', lat: 46.6203, lon: 32.7236, a: 'херсонская' },
+      { n: 'Каланчак', r: 'Новые Территории', z: 'nt', lat: 46.2556, lon: 33.2906, a: 'херсонская' },
+      { n: 'Железный Порт', r: 'Новые Территории', z: 'nt', lat: 46.1225, lon: 32.2908, a: 'херсонская' },
+
+      // Москва, Питер и вся Россия
+      { n: 'Москва', r: 'Центр РФ', z: 'rf', lat: 55.7558, lon: 37.6173, a: 'мск' },
+      { n: 'Аэропорт Шереметьево (Москва)', r: 'Аэропорт • Москва', z: 'rf', lat: 55.9726, lon: 37.4146, a: 'шрм москва аэропорт svo' },
+      { n: 'Аэропорт Домодедово (Москва)', r: 'Аэропорт • Москва', z: 'rf', lat: 55.4088, lon: 37.9063, a: 'дмд москва аэропорт dme' },
+      { n: 'Аэропорт Внуково (Москва)', r: 'Аэропорт • Москва', z: 'rf', lat: 55.5915, lon: 37.2615, a: 'внк москва аэропорт vko' },
+      { n: 'Аэропорт Жуковский (Москва)', r: 'Аэропорт • Москва', z: 'rf', lat: 55.5533, lon: 38.1500, a: 'жуковский москва аэропорт zia' },
+      { n: 'Санкт-Петербург', r: 'Северо-Запад РФ', z: 'rf', lat: 59.9343, lon: 30.3351, a: 'спб питер ленинград' },
+      { n: 'Аэропорт Пулково (СПб)', r: 'Аэропорт • СПб', z: 'rf', lat: 59.8003, lon: 30.2625, a: 'пулково питер спб led' },
+      { n: 'Воронеж', r: 'Центр РФ', z: 'rf', lat: 51.6755, lon: 39.2089, a: 'врн' },
+      { n: 'Липецк', r: 'Центр РФ', z: 'rf', lat: 52.6088, lon: 39.5992, a: '' },
+      { n: 'Тамбов', r: 'Центр РФ', z: 'rf', lat: 52.7212, lon: 41.4523, a: '' },
+      { n: 'Белгород', r: 'Центр РФ', z: 'rf', lat: 50.5997, lon: 36.5983, a: '' },
+      { n: 'Курск', r: 'Центр РФ', z: 'rf', lat: 51.7373, lon: 36.1873, a: '' },
+      { n: 'Орёл', r: 'Центр РФ', z: 'rf', lat: 52.9651, lon: 36.0785, a: '' },
+      { n: 'Брянск', r: 'Центр РФ', z: 'rf', lat: 53.2436, lon: 34.3634, a: '' },
+      { n: 'Тула', r: 'Центр РФ', z: 'rf', lat: 54.1931, lon: 37.6173, a: '' },
+      { n: 'Калуга', r: 'Центр РФ', z: 'rf', lat: 54.5138, lon: 36.2612, a: '' },
+      { n: 'Рязань', r: 'Центр РФ', z: 'rf', lat: 54.6292, lon: 39.7364, a: '' },
+      { n: 'Тверь', r: 'Центр РФ', z: 'rf', lat: 56.8587, lon: 35.9176, a: '' },
+      { n: 'Ярославль', r: 'Центр РФ', z: 'rf', lat: 57.6261, lon: 39.8845, a: '' },
+      { n: 'Владимир', r: 'Центр РФ', z: 'rf', lat: 56.1291, lon: 40.4066, a: '' },
+      { n: 'Смоленск', r: 'Центр РФ', z: 'rf', lat: 54.7826, lon: 32.0453, a: '' },
+      { n: 'Нижний Новгород', r: 'Поволжье РФ', z: 'rf', lat: 56.2965, lon: 43.9361, a: 'нн' },
+      { n: 'Казань', r: 'Поволжье РФ', z: 'rf', lat: 55.7961, lon: 49.1064, a: 'кзн' },
+      { n: 'Самара', r: 'Поволжье РФ', z: 'rf', lat: 53.1959, lon: 50.1002, a: 'курумоч' },
+      { n: 'Саратов', r: 'Поволжье РФ', z: 'rf', lat: 51.5336, lon: 46.0343, a: 'гагарин' },
+      { n: 'Пенза', r: 'Поволжье РФ', z: 'rf', lat: 53.1951, lon: 45.0183, a: '' },
+      { n: 'Ульяновск', r: 'Поволжье РФ', z: 'rf', lat: 54.3142, lon: 48.4031, a: '' },
+      { n: 'Тольятти', r: 'Поволжье РФ', z: 'rf', lat: 53.5078, lon: 49.4204, a: '' },
+      { n: 'Чебоксары', r: 'Поволжье РФ', z: 'rf', lat: 56.1463, lon: 47.2511, a: '' },
+      { n: 'Набережные Челны', r: 'Поволжье РФ', z: 'rf', lat: 55.7436, lon: 52.3959, a: '' },
+      { n: 'Уфа', r: 'Урал / Поволжье', z: 'rf', lat: 54.7351, lon: 55.9587, a: '' },
+      { n: 'Екатеринбург', r: 'Урал РФ', z: 'rf', lat: 56.8389, lon: 60.6057, a: 'екб кольцово' },
+      { n: 'Челябинск', r: 'Урал РФ', z: 'rf', lat: 55.1644, lon: 61.4368, a: '' },
+      { n: 'Пермь', r: 'Урал РФ', z: 'rf', lat: 58.0105, lon: 56.2502, a: '' },
+      { n: 'Тюмень', r: 'Сибирь РФ', z: 'rf', lat: 57.1553, lon: 65.5619, a: '' },
+      { n: 'Омск', r: 'Сибирь РФ', z: 'rf', lat: 54.9885, lon: 73.3242, a: '' },
+      { n: 'Новосибирск', r: 'Сибирь РФ', z: 'rf', lat: 55.0084, lon: 82.9357, a: 'нск толмачево' },
+      { n: 'Красноярск', r: 'Сибирь РФ', z: 'rf', lat: 56.0153, lon: 92.8932, a: '' },
+      { n: 'Иркутск', r: 'Сибирь РФ', z: 'rf', lat: 52.2870, lon: 104.2810, a: '' },
+      { n: 'Калининград', r: 'Северо-Запад РФ', z: 'rf', lat: 54.7104, lon: 20.4522, a: 'храброво' },
+      { n: 'Мурманск', r: 'Северо-Запад РФ', z: 'rf', lat: 68.9585, lon: 33.0827, a: '' },
+      { n: 'Архангельск', r: 'Северо-Запад РФ', z: 'rf', lat: 64.5399, lon: 40.5158, a: '' },
+      { n: 'Владивосток', r: 'Дальний Восток РФ', z: 'rf', lat: 43.1155, lon: 131.8855, a: '' },
+      { n: 'Хабаровск', r: 'Дальний Восток РФ', z: 'rf', lat: 48.4802, lon: 135.0719, a: '' }
+    ];
+
+    const POPULAR_CITY_NAMES = [
+      'Ростов-на-Дону', 'Краснодар', 'Сочи (Адлер)', 'Симферополь',
+      'Донецк', 'Луганск', 'Мариуполь', 'Москва'
+    ];
+
+    const EXACT_ROUTES = {
+      'ростов-на-дону|симферополь': [640, 0],
+      'краснодар|ялта': [510, 0],
+      'ростов-на-дону|донецк': [110, 105],
+      'ростов-на-дону|мариуполь': [110, 80],
+      'сочи (адлер)|краснодар': [300, 0],
+      'аэропорт сочи (адлер)|краснодар': [300, 0],
+      'симферополь|севастополь': [85, 0],
+      'ростов-на-дону|луганск': [130, 80],
+      'москва|ростов-на-дону': [1070, 0],
+      'ростов-на-дону|мелитополь': [110, 270],
+      'ростов-на-дону|бердянск': [110, 165],
+      'ростов-на-дону|краснодар': [275, 0],
+      'ростов-на-дону|сочи': [560, 0],
+      'ростов-на-дону|сочи (адлер)': [585, 0],
+      'ростов-на-дону|аэропорт сочи (адлер)': [585, 0],
+      'москва|донецк': [1180, 105],
+      'москва|луганск': [990, 80],
+      'москва|мариуполь': [1180, 80],
+      'москва|симферополь': [1710, 0],
+      'краснодар|симферополь': [435, 0],
+      'краснодар|донецк': [385, 105],
+      'краснодар|мариуполь': [385, 80],
+      'воронеж|ростов-на-дону': [565, 0],
+      'воронеж|луганск': [450, 80],
+      'воронеж|донецк': [675, 105],
+      'таганрог|мариуполь': [45, 80],
+      'таганрог|донецк': [55, 105]
+    };
+
+    const CHECKPOINTS = [
+      { n: 'Весело-Вознесенка', lat: 47.204, lon: 38.313, crimea: false },
+      { n: 'Успенка', lat: 47.701, lon: 38.672, crimea: false },
+      { n: 'Гуково', lat: 48.053, lon: 39.903, crimea: false },
+      { n: 'Изварино', lat: 48.288, lon: 39.895, crimea: false },
+      { n: 'Чонгар', lat: 45.986, lon: 34.552, crimea: true },
+      { n: 'Армянск', lat: 46.114, lon: 33.691, crimea: true }
+    ];
+    const CRIMEA_BRIDGE = { lat: 45.300, lon: 36.510 };
+
+    function normText(s) {
+      return (s || '').toLowerCase().replace(/ё/g, 'е').trim();
+    }
+
+    function escapeHtml(s) {
+      return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function highlightMatch(text, query) {
+      const safe = escapeHtml(text);
+      const q = (query || '').trim();
+      if (!q) return safe;
+      const idx = normText(text).indexOf(normText(q));
+      if (idx === -1) return safe;
+      return escapeHtml(text.slice(0, idx)) +
+        '<mark>' + escapeHtml(text.slice(idx, idx + q.length)) + '</mark>' +
+        escapeHtml(text.slice(idx + q.length));
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function isCrimeaPoint(p) {
+      if (!p) return false;
+      if (p.r && p.r.indexOf('Крым') !== -1) return true;
+      return p.lat >= 44.3 && p.lat <= 46.15 && p.lon >= 32.4 && p.lon <= 36.7;
+    }
+
+    function detectNtZone(lat, lon, hint) {
+      const h = normText(hint);
+      if (h.indexOf('ростовск') !== -1) return false;
+      if (h.indexOf('донецкая') !== -1 || h.indexOf('луганская') !== -1 || h.indexOf('днр') !== -1 || h.indexOf('лнр') !== -1 || h.indexOf('запорож') !== -1 || h.indexOf('херсон') !== -1) return true;
+      const nLat = Number(lat), nLon = Number(lon);
+      if (!isNaN(nLat) && !isNaN(nLon)) {
+        if (nLat >= 45.95 && nLat <= 49.95 && nLon >= 31.8 && nLon <= 39.92) {
+          if (nLat < 47.4 && nLon > 38.25) return false; // Таганрог / Ростов / Ейск
+          if (nLat < 46.16 && nLon > 33.4) return false;  // Северный Крым (Джанкой/Армянск южнее Чонгара/Перекопа)
+          if (nLon > 39.2 && nLat < 48.05) return false;  // Ростовская область восточнее Успенки
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function findCityByName(val) {
+      const q = normText(val);
+      if (!q) return null;
+      for (let i = 0; i < CITIES.length; i++) {
+        if (normText(CITIES[i].n) === q) return CITIES[i];
+      }
+      return null;
+    }
+
+    function pickBestCheckpoint(pRf, pNt) {
+      const rfIsCrimea = isCrimeaPoint(pRf);
+      let bestKpp = CHECKPOINTS[0];
+      let bestSum = Infinity;
+      for (let i = 0; i < CHECKPOINTS.length; i++) {
+        const kpp = CHECKPOINTS[i];
+        if (rfIsCrimea && !kpp.crimea) continue;
+        if (!rfIsCrimea && kpp.crimea && pNt.lat > 47.2) continue;
+        let dRf = haversineKm(pRf.lat, pRf.lon, kpp.lat, kpp.lon) * 1.22;
+        if (!rfIsCrimea && kpp.crimea) {
+          dRf = (haversineKm(pRf.lat, pRf.lon, CRIMEA_BRIDGE.lat, CRIMEA_BRIDGE.lon) +
+                 haversineKm(CRIMEA_BRIDGE.lat, CRIMEA_BRIDGE.lon, kpp.lat, kpp.lon)) * 1.22;
+        }
+        const dNt = haversineKm(pNt.lat, pNt.lon, kpp.lat, kpp.lon) * 1.22;
+        if (dRf + dNt < bestSum) {
+          bestSum = dRf + dNt;
+          bestKpp = kpp;
+        }
+      }
+      return bestKpp;
+    }
+
+    function roundKm(val) {
+      if (val <= 30) return Math.max(5, Math.round(val));
+      return Math.max(5, Math.round(val / 5) * 5);
+    }
+
+    function estimateRouteKm(pA, pB) {
+      if (!pA || !pB) return null;
+      const nA = normText(pA.n), nB = normText(pB.n);
+      if (nA && nB && nA === nB) return [15, 0];
+      const exact1 = EXACT_ROUTES[nA + '|' + nB];
+      if (exact1) return [exact1[0], exact1[1]];
+      const exact2 = EXACT_ROUTES[nB + '|' + nA];
+      if (exact2) return [exact2[0], exact2[1]];
+
+      if (pA.z === pB.z) {
+        let d;
+        if (pA.z === 'rf' && isCrimeaPoint(pA) !== isCrimeaPoint(pB)) {
+          d = (haversineKm(pA.lat, pA.lon, CRIMEA_BRIDGE.lat, CRIMEA_BRIDGE.lon) +
+               haversineKm(CRIMEA_BRIDGE.lat, CRIMEA_BRIDGE.lon, pB.lat, pB.lon)) * 1.22;
+        } else {
+          d = haversineKm(pA.lat, pA.lon, pB.lat, pB.lon) * 1.22;
+        }
+        const km = roundKm(d);
+        return pA.z === 'nt' ? [0, km] : [km, 0];
+      }
+
+      const pRf = pA.z === 'rf' ? pA : pB;
+      const pNt = pA.z === 'nt' ? pA : pB;
+      const rfIsCrimea = isCrimeaPoint(pRf);
+      const kpp = pickBestCheckpoint(pRf, pNt);
+      let dRf = haversineKm(pRf.lat, pRf.lon, kpp.lat, kpp.lon) * 1.22;
+      if (!rfIsCrimea && kpp.crimea) {
+        dRf = (haversineKm(pRf.lat, pRf.lon, CRIMEA_BRIDGE.lat, CRIMEA_BRIDGE.lon) +
+               haversineKm(CRIMEA_BRIDGE.lat, CRIMEA_BRIDGE.lon, kpp.lat, kpp.lon)) * 1.22;
+      }
+      const dNt = haversineKm(pNt.lat, pNt.lon, kpp.lat, kpp.lon) * 1.22;
+      return [roundKm(dRf), roundKm(dNt)];
+    }
+
+    function matchLocalCities(query) {
+      const q = normText(query);
+      if (!q) {
+        return POPULAR_CITY_NAMES.map(function (name) { return findCityByName(name); }).filter(Boolean);
+      }
+      const scored = [];
+      for (let i = 0; i < CITIES.length; i++) {
+        const c = CITIES[i];
+        const nl = normText(c.n);
+        const al = normText(c.a);
+        let score = 0;
+        if (nl === q) score = 100;
+        else if (nl.indexOf(q) === 0) score = 90 - nl.length * 0.1;
+        else {
+          const words = (nl + ' ' + al).split(/[\s\-(),/]+/);
+          for (let w = 0; w < words.length; w++) {
+            if (words[w] && words[w].indexOf(q) === 0) {
+              score = Math.max(score, 75);
+              break;
+            }
+          }
+          if (!score && nl.indexOf(q) !== -1) score = 55;
+          else if (!score && al.indexOf(q) !== -1) score = 45;
+        }
+        if (score > 0) scored.push({ city: c, score: score });
+      }
+      scored.sort(function (a, b) { return b.score - a.score; });
+      return scored.slice(0, 8).map(function (x) { return x.city; });
+    }
+
+    function cleanGeoRegion(state, isNt, city) {
+      const st = normText(state);
+      if (isNt) {
+        if (st.indexOf('донец') !== -1) return 'ДНР • Новые Территории';
+        if (st.indexOf('луган') !== -1) return 'ЛНР • Новые Территории';
+        if (st.indexOf('запорож') !== -1) return 'Запорожская обл. • НТ';
+        if (st.indexOf('херсон') !== -1) return 'Херсонская обл. • НТ';
+        return 'Новые Территории';
+      }
+      if (st.indexOf('крым') !== -1 || normText(city) === 'севастополь') return 'Крым';
+      return (state || 'Россия').replace(/Автономная Республика /gi, '');
+    }
+
+    const addrCache = {};
+    async function fetchStreetSuggestions(query, signal) {
+      const key = normText(query);
+      if (key.length < 3) return [];
+      if (addrCache[key]) return addrCache[key];
+
+      const results = [];
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
+      if (signal && ctrl) {
+        signal.addEventListener('abort', function () { ctrl.abort(); }, { once: true });
+      }
+
+      try {
+        const nomUrl = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(query) +
+          '&format=jsonv2&addressdetails=1&limit=5&accept-language=ru&countrycodes=ru,ua';
+        const res = await fetch(nomUrl, { signal: ctrl ? ctrl.signal : undefined });
+        if (res.ok) {
+          const data = await res.json();
+          const seen = {};
+          for (let i = 0; i < data.length; i++) {
+            const d = data[i];
+            const a = d.address || {};
+            const city = a.city || a.town || a.village || a.hamlet || '';
+            const road = a.road || a.pedestrian || a.footway || '';
+            const house = a.house_number || '';
+            const poi = (d.name && d.name !== road && d.name !== city) ? d.name : '';
+            const streetPart = road ? (road + (house ? ', ' + house : '')) : (poi || d.name || '');
+            const label = city && streetPart && normText(streetPart) !== normText(city)
+              ? (city + ', ' + streetPart)
+              : (streetPart || city || d.display_name.split(',').slice(0, 2).join(', '));
+            const cleanLabel = label.trim();
+            if (!cleanLabel || seen[normText(cleanLabel)]) continue;
+            seen[normText(cleanLabel)] = true;
+            const lat = parseFloat(d.lat), lon = parseFloat(d.lon);
+            const nt = detectNtZone(lat, lon, (a.state || '') + ' ' + city + ' ' + d.display_name);
+            results.push({
+              n: cleanLabel,
+              sub: cleanGeoRegion(a.state || '', nt, city),
+              r: nt ? 'Новые Территории' : (isCrimeaPoint({ lat: lat, lon: lon, r: a.state || '' }) ? 'Крым' : 'Адрес • РФ'),
+              z: nt ? 'nt' : 'rf',
+              lat: lat,
+              lon: lon,
+              isAddr: true
+            });
+          }
+        }
+      } catch (e) { /* timeout or network error -> try ArcGIS fallback */ }
+      finally { if (tid) clearTimeout(tid); }
+
+      if (!results.length && !(signal && signal.aborted)) {
+        const ctrl2 = typeof AbortController === 'function' ? new AbortController() : null;
+        const tid2 = ctrl2 ? setTimeout(function () { ctrl2.abort(); }, 2200) : null;
+        if (signal && ctrl2) {
+          signal.addEventListener('abort', function () { ctrl2.abort(); }, { once: true });
+        }
+        try {
+          const arcUrl = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/suggest?text=' +
+            encodeURIComponent(query) + '&countryCode=RUS,UKR&maxSuggestions=5&f=json';
+          const res2 = await fetch(arcUrl, { signal: ctrl2 ? ctrl2.signal : undefined });
+          if (res2.ok) {
+            const d2 = await res2.json();
+            const sugs = (d2 && d2.suggestions) || [];
+            for (let j = 0; j < sugs.length; j++) {
+              const sText = (sugs[j].text || '').replace(/,\s*(Украина|Автономная Республика Крым|Автономна Республіка Крим)/gi, '');
+              const parts = sText.split(',').map(function (p) { return p.trim(); }).filter(Boolean);
+              const shortLabel = parts.slice(0, 3).join(', ');
+              const nt = detectNtZone(NaN, NaN, sText);
+              results.push({
+                n: shortLabel,
+                sub: parts.slice(3).join(', '),
+                r: nt ? 'Новые Территории' : 'Адрес',
+                z: nt ? 'nt' : 'rf',
+                magicKey: sugs[j].magicKey,
+                isAddr: true
+              });
+            }
+          }
+        } catch (e2) { /* safe fallback: local cities only */ }
+        finally { if (tid2) clearTimeout(tid2); }
+      }
+
+      if (results.length) addrCache[key] = results;
+      return results;
+    }
+
+    async function resolvePointCoords(pt) {
+      if (!pt) return null;
+      if (typeof pt.lat === 'number' && !isNaN(pt.lat) && typeof pt.lon === 'number' && !isNaN(pt.lon)) return pt;
+      if (pt.magicKey) {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 2200) : null;
+        try {
+          const url = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?magicKey=' +
+            encodeURIComponent(pt.magicKey) + '&SingleLine=' + encodeURIComponent(pt.n) + '&maxLocations=1&f=json';
+          const res = await fetch(url, { signal: ctrl ? ctrl.signal : undefined });
+          if (res.ok) {
+            const data = await res.json();
+            const cand = data && data.candidates && data.candidates[0];
+            if (cand && cand.location) {
+              pt.lon = cand.location.x;
+              pt.lat = cand.location.y;
+              pt.z = detectNtZone(pt.lat, pt.lon, cand.address || pt.n) ? 'nt' : 'rf';
+              pt.r = pt.z === 'nt' ? 'Новые Территории' : (isCrimeaPoint(pt) ? 'Крым' : 'Адрес • РФ');
+            }
+          }
+        } catch (e) {}
+        finally { if (tid) clearTimeout(tid); }
+      }
+      return pt;
+    }
+
+    let osrmReqSeq = 0;
+    async function refineWithOsrm(pA, pB, onRefined) {
+      const seq = ++osrmReqSeq;
+      await Promise.all([resolvePointCoords(pA), resolvePointCoords(pB)]);
+      if (seq !== osrmReqSeq) return;
+      if (typeof pA.lat !== 'number' || typeof pB.lat !== 'number') return;
+      // Don't override our vetted popular city-to-city table unless user chose specific street addresses
+      if (!pA.isAddr && !pB.isAddr) {
+        const key1 = normText(pA.n) + '|' + normText(pB.n);
+        const key2 = normText(pB.n) + '|' + normText(pA.n);
+        if (EXACT_ROUTES[key1] || EXACT_ROUTES[key2]) return;
+      }
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
+      try {
+        let coords;
+        const cross = pA.z !== pB.z;
+        if (cross) {
+          const pRf = pA.z === 'rf' ? pA : pB;
+          const pNt = pA.z === 'nt' ? pA : pB;
+          const kpp = pickBestCheckpoint(pRf, pNt);
+          coords = pRf.lon + ',' + pRf.lat + ';' + kpp.lon + ',' + kpp.lat + ';' + pNt.lon + ',' + pNt.lat;
+        } else {
+          coords = pA.lon + ',' + pA.lat + ';' + pB.lon + ',' + pB.lat;
+        }
+        const res = await fetch('https://router.project-osrm.org/route/v1/driving/' + coords + '?overview=false', {
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (res.ok && seq === osrmReqSeq) {
+          const data = await res.json();
+          const rt = data && data.routes && data.routes[0];
+          if (rt && rt.legs) {
+            if (cross && rt.legs.length >= 2) {
+              onRefined([roundKm(rt.legs[0].distance / 1000), roundKm(rt.legs[1].distance / 1000)]);
+            } else {
+              const km = roundKm(rt.distance / 1000);
+              onRefined(pA.z === 'nt' ? [0, km] : [km, 0]);
+            }
+          }
+        }
+      } catch (e) {}
+      finally { if (tid) clearTimeout(tid); }
+    }
+
+    function attachAutocomplete(inputEl, listEl, onSelect) {
+      let currentItems = [];
+      let activeIdx = -1;
+      let debounceTimer = null;
+      let addrAbort = null;
+      let lastQuery = '';
+
+      function closeList() {
+        listEl.classList.remove('open');
+        activeIdx = -1;
+      }
+
+      function renderItems(items, query, hasHint) {
+        currentItems = items;
+        activeIdx = -1;
+        if (!items.length) {
+          closeList();
+          return;
+        }
+        let html = '';
+        for (let i = 0; i < items.length; i++) {
+          const item = items[i];
+          const isNt = item.z === 'nt';
+          html += '<div class="ac-item" data-idx="' + i + '">' +
+            '<div class="ac-name">' + highlightMatch(item.n, query) +
+            (item.sub ? '<small>' + escapeHtml(item.sub) + '</small>' : '') +
+            '</div>' +
+            '<span class="ac-reg' + (isNt ? ' nt' : '') + '">' + escapeHtml(item.r) + '</span>' +
+          '</div>';
+        }
+        if (hasHint) {
+          html += '<div class="ac-hint">Нажмите для выбора или продолжите ввод улицы</div>';
+        }
+        listEl.innerHTML = html;
+        listEl.classList.add('open');
+      }
+
+      function selectItem(idx) {
+        if (idx < 0 || idx >= currentItems.length) return;
+        const picked = currentItems[idx];
+        inputEl.value = picked.n;
+        closeList();
+        if (onSelect) onSelect(picked);
+      }
+
+      function refresh(allowEmpty) {
+        const val = inputEl.value.trim();
+        lastQuery = val;
+        if (!val && !allowEmpty) { closeList(); return; }
+        const local = matchLocalCities(val);
+        renderItems(local, val, val.length > 0 && val.length < 3);
+
+        if (debounceTimer) clearTimeout(debounceTimer);
+        if (addrAbort) { addrAbort.abort(); addrAbort = null; }
+
+        if (val.length >= 3) {
+          debounceTimer = setTimeout(async function () {
+            addrAbort = typeof AbortController === 'function' ? new AbortController() : null;
+            const streets = await fetchStreetSuggestions(val, addrAbort ? addrAbort.signal : undefined);
+            if (inputEl.value.trim() !== val || document.activeElement !== inputEl) return;
+            if (!streets.length) return;
+            const combined = local.slice(0, 4);
+            const seenNames = {};
+            combined.forEach(function (c) { seenNames[normText(c.n)] = true; });
+            streets.forEach(function (st) {
+              if (!seenNames[normText(st.n)] && combined.length < 10) {
+                seenNames[normText(st.n)] = true;
+                combined.push(st);
+              }
+            });
+            renderItems(combined, val, false);
+          }, 360);
+        }
+      }
+
+      inputEl.addEventListener('focus', function () {
+        refresh(true);
+      });
+      inputEl.addEventListener('input', function () {
+        refresh(true);
+        const exact = findCityByName(inputEl.value);
+        if (exact && onSelect) onSelect(exact);
+      });
+      inputEl.addEventListener('keydown', function (e) {
+        if (!listEl.classList.contains('open')) return;
+        const rows = listEl.querySelectorAll('.ac-item');
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeIdx = (activeIdx + 1) % rows.length;
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeIdx = (activeIdx - 1 + rows.length) % rows.length;
+        } else if (e.key === 'Enter' && activeIdx >= 0) {
+          e.preventDefault();
+          selectItem(activeIdx);
+          return;
+        } else if (e.key === 'Escape') {
+          closeList();
+          return;
+        } else {
+          return;
+        }
+        rows.forEach(function (r, idx) {
+          r.classList.toggle('active', idx === activeIdx);
+          if (idx === activeIdx) r.scrollIntoView({ block: 'nearest' });
+        });
+      });
+      listEl.addEventListener('mousedown', function (e) {
+        const item = e.target.closest('.ac-item');
+        if (!item) return;
+        e.preventDefault();
+        selectItem(Number(item.getAttribute('data-idx')));
+      });
+      inputEl.addEventListener('blur', function () {
+        setTimeout(closeList, 160);
+      });
+    }
+
+    // Order Form & Popular Routes Integration
     const fromInput = document.getElementById('fromCity');
     const toInput = document.getElementById('toCity');
-    routeCards.forEach(function (card) {
-      card.addEventListener('click', function () {
-        fromInput.value = card.getAttribute('data-from');
-        toInput.value = card.getAttribute('data-to');
-        carSelect.value = selectedRouteClass;
-        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('phone').focus();
+    const fromAcList = document.getElementById('fromCityAc');
+    const toAcList = document.getElementById('toCityAc');
+    const orderEstEl = document.getElementById('orderEst');
+    let orderFromPt = null;
+    let orderToPt = null;
+
+    function renderOrderEstimate(kmPair) {
+      if (!kmPair || (!kmPair[0] && !kmPair[1])) {
+        orderEstEl.style.display = 'none';
+        return;
+      }
+      const cls = carSelect.value || 'Комфорт';
+      const ratesMap = { 'Стандарт': [34, 100], 'Комфорт': [37, 120], 'Компактвэн': [52, 135], 'Минивэн': [67, 150] };
+      const rates = ratesMap[cls] || [37, 120];
+      const total = Math.round((kmPair[0] * rates[0] + kmPair[1] * rates[1]) / 100) * 100;
+      const totalKm = kmPair[0] + kmPair[1];
+      orderEstEl.innerHTML = 'Ориентир (~' + totalKm.toLocaleString('ru-RU') + ' км, ' + cls + '): <strong>от ' +
+        total.toLocaleString('ru-RU') + ' ₽</strong> • точную цену подтвердит диспетчер';
+      orderEstEl.style.display = 'block';
+    }
+
+    function updateOrderEstimate() {
+      const pA = orderFromPt && normText(orderFromPt.n) === normText(fromInput.value) ? orderFromPt : findCityByName(fromInput.value);
+      const pB = orderToPt && normText(orderToPt.n) === normText(toInput.value) ? orderToPt : findCityByName(toInput.value);
+      if (!pA || !pB) {
+        orderEstEl.style.display = 'none';
+        return;
+      }
+      if (typeof pA.lat === 'number' && typeof pB.lat === 'number') {
+        renderOrderEstimate(estimateRouteKm(pA, pB));
+      }
+      refineWithOsrm(pA, pB, function (refined) {
+        renderOrderEstimate(refined);
       });
+    }
+
+    attachAutocomplete(fromInput, fromAcList, function (pt) {
+      orderFromPt = pt;
+      updateOrderEstimate();
     });
+    attachAutocomplete(toInput, toAcList, function (pt) {
+      orderToPt = pt;
+      updateOrderEstimate();
+    });
+    fromInput.addEventListener('input', function () {
+      if (!findCityByName(fromInput.value)) orderEstEl.style.display = 'none';
+      else updateOrderEstimate();
+    });
+    toInput.addEventListener('input', function () {
+      if (!findCityByName(toInput.value)) orderEstEl.style.display = 'none';
+      else updateOrderEstimate();
+    });
+    carSelect.addEventListener('change', updateOrderEstimate);
 
     // Calculator
+    const calcFromInput = document.getElementById('calcFrom');
+    const calcToInput = document.getElementById('calcTo');
+    const calcFromAc = document.getElementById('calcFromAc');
+    const calcToAc = document.getElementById('calcToAc');
     const kmRf = document.getElementById('kmRf');
     const kmNt = document.getElementById('kmNt');
     const calcClass = document.getElementById('calcClass');
     const calcOut = document.getElementById('calcOut');
+    const calcRouteInfo = document.getElementById('calcRouteInfo');
+    let calcFromPt = null;
+    let calcToPt = null;
 
     function recalc() {
       const rf = Math.max(0, Number(kmRf.value) || 0);
@@ -1287,10 +2074,79 @@
       const total = Math.round(rf * parts[0] + nt * parts[1]);
       calcOut.textContent = total.toLocaleString('ru-RU') + ' ₽';
     }
-    kmRf.addEventListener('input', recalc);
-    kmNt.addEventListener('input', recalc);
+
+    function applyCalcPair(rfVal, ntVal, labelA, labelB) {
+      kmRf.value = rfVal;
+      kmNt.value = ntVal;
+      const totalKm = rfVal + ntVal;
+      const breakdown = ntVal > 0 ? (rfVal + ' км РФ + ' + ntVal + ' км НТ') : (rfVal + ' км по РФ');
+      calcRouteInfo.textContent = labelA + ' → ' + labelB + ' • ~' + totalKm + ' км (' + breakdown + ')';
+      recalc();
+    }
+
+    function updateCalcFromCities() {
+      const pA = calcFromPt && normText(calcFromPt.n) === normText(calcFromInput.value) ? calcFromPt : findCityByName(calcFromInput.value);
+      const pB = calcToPt && normText(calcToPt.n) === normText(calcToInput.value) ? calcToPt : findCityByName(calcToInput.value);
+      if (!pA || !pB) return;
+      if (typeof pA.lat === 'number' && typeof pB.lat === 'number') {
+        const est = estimateRouteKm(pA, pB);
+        if (est) applyCalcPair(est[0], est[1], pA.n, pB.n);
+      }
+      refineWithOsrm(pA, pB, function (refined) {
+        applyCalcPair(refined[0], refined[1], pA.n, pB.n);
+      });
+    }
+
+    attachAutocomplete(calcFromInput, calcFromAc, function (pt) {
+      calcFromPt = pt;
+      updateCalcFromCities();
+    });
+    attachAutocomplete(calcToInput, calcToAc, function (pt) {
+      calcToPt = pt;
+      updateCalcFromCities();
+    });
+    kmRf.addEventListener('input', function () { calcRouteInfo.textContent = ''; recalc(); });
+    kmNt.addEventListener('input', function () { calcRouteInfo.textContent = ''; recalc(); });
     calcClass.addEventListener('change', recalc);
     recalc();
+
+    // Transfer Calculator selection to Order Form
+    const calcToOrderBtn = document.getElementById('calcToOrder');
+    if (calcToOrderBtn) {
+      calcToOrderBtn.addEventListener('click', function () {
+        if (calcFromInput.value.trim()) { fromInput.value = calcFromInput.value.trim(); orderFromPt = calcFromPt; }
+        if (calcToInput.value.trim()) { toInput.value = calcToInput.value.trim(); orderToPt = calcToPt; }
+        const selOpt = calcClass.options[calcClass.selectedIndex];
+        if (selOpt) {
+          const clsName = selOpt.text.split(' ')[0];
+          carSelect.value = clsName;
+        }
+        updateOrderEstimate();
+      });
+    }
+
+    // Popular route quick-fill
+    routeCards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        const f = card.getAttribute('data-from');
+        const t = card.getAttribute('data-to');
+        const rKm = Number(card.getAttribute('data-km-rf')) || 0;
+        const nKm = Number(card.getAttribute('data-km-nt')) || 0;
+        fromInput.value = f;
+        toInput.value = t;
+        orderFromPt = findCityByName(f);
+        orderToPt = findCityByName(t);
+        carSelect.value = selectedRouteClass;
+        updateOrderEstimate();
+        calcFromInput.value = f;
+        calcToInput.value = t;
+        calcFromPt = orderFromPt;
+        calcToPt = orderToPt;
+        applyCalcPair(rKm, nKm, f, t);
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('phone').focus();
+      });
+    });
 
     // UTM tracking + Lead submission
     const params = new URLSearchParams(window.location.search);
