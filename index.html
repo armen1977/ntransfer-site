@@ -1309,11 +1309,25 @@
       };
 
       if (typeof ym === 'function') { ym(114975540, 'reachGoal', 'lead_submit'); }
+      const leadText =
+        'Заявка с сайта ntransfer.ru\n' +
+        'Откуда: ' + payload.from + '\n' +
+        'Куда: ' + payload.to + '\n' +
+        'Дата: ' + (payload.date || 'Не указана') + '\n' +
+        'Класс: ' + payload.carClass + '\n' +
+        'Поездка: ' + payload.tripType + '\n' +
+        'Телефон: ' + payload.phone;
+      const waUrl = 'https://wa.me/79397775556?text=' + encodeURIComponent(leadText);
+      const tgUrl = 'https://t.me/+79397775556?text=' + encodeURIComponent(leadText);
+
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timerId = controller ? setTimeout(function () { controller.abort(); }, 3500) : null;
       try {
         const res = await fetch('https://api.ntransfer.ru:8445/api/ntransfer-lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
         });
         const data = await res.json().catch(function () { return {}; });
         if (res.ok && data.ok) {
@@ -1327,12 +1341,24 @@
           throw new Error('server_error');
         }
       } catch (err) {
-        statusEl.style.background = '#fef2f2';
-        statusEl.style.borderColor = '#fecaca';
-        statusEl.style.color = '#991b1b';
-        statusEl.innerHTML = 'Не удалось отправить форму автоматически. Пожалуйста, позвоните диспетчеру напрямую: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a> или <a href="tel:+79491585492" style="text-decoration: underline;">+7 (949) 158-54-92</a>.';
+        statusEl.style.background = '#fffbeb';
+        statusEl.style.borderColor = '#fcd34d';
+        statusEl.style.color = '#78350f';
+        statusEl.innerHTML =
+          '<div style="margin-bottom: 10px;">Маршрут сформирован! Отправьте готовую заявку диспетчеру в 1 клик или позвоните — назовём точную цену за 2 минуты:</div>' +
+          '<div style="display: flex; gap: 8px; flex-wrap: wrap;">' +
+            '<a href="' + waUrl + '" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Отправить в WhatsApp</a>' +
+            '<a href="' + tgUrl + '" target="_blank" rel="noopener" class="btn btn-tg btn-sm">Отправить в Telegram</a>' +
+            '<a href="tel:+79397775556" class="btn btn-gold btn-sm">Позвонить +7 (939) 777-55-56</a>' +
+          '</div>';
         statusEl.style.display = 'block';
+        statusEl.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            if (typeof ym === 'function') { ym(114975540, 'reachGoal', 'call_click'); }
+          });
+        });
       } finally {
+        if (timerId) clearTimeout(timerId);
         submitBtn.disabled = false;
         submitBtn.textContent = origText;
       }
