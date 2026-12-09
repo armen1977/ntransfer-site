@@ -137,10 +137,10 @@
     .header-phone a {
       display: block;
       font-weight: 800;
-      font-size: 15.5px;
+      font-size: 14px;
       color: #fff;
       letter-spacing: 0.2px;
-      line-height: 1.3;
+      line-height: 1.24;
     }
     .header-phone span { display: block; font-size: 11px; color: var(--gold); margin-top: 2px; }
 
@@ -722,6 +722,7 @@
     <div class="header-cta">
       <div class="header-phone">
         <a href="tel:+79397775556">+7 (939) 777-55-56</a>
+        <a href="tel:+79381613848">+7 (938) 161-38-48</a>
         <a href="tel:+79491585492">+7 (949) 158-54-92</a>
         <span>Диспетчерская 24/7 • РФ и ДНР</span>
       </div>
@@ -785,6 +786,7 @@
 
       <div class="hero-actions">
         <a href="tel:+79397775556" class="btn btn-gold">РФ: +7 (939) 777-55-56</a>
+        <a href="tel:+79381613848" class="btn btn-outline-light">РФ: +7 (938) 161-38-48</a>
         <a href="tel:+79491585492" class="btn btn-outline-light">ДНР: +7 (949) 158-54-92</a>
         <a href="https://t.me/+79397775556" target="_blank" rel="noopener" class="btn btn-tg">Telegram</a>
         <a href="https://wa.me/79397775556" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
@@ -838,7 +840,7 @@
         <button type="submit" class="btn btn-gold" style="width: 100%;">Получить точный расчёт</button>
         <div class="form-note">Расчёт бесплатный • Автомобиль подаём точно ко времени</div>
         <div class="form-status" id="formStatus">
-          Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a> или <a href="tel:+79491585492" style="text-decoration: underline;">+7 (949) 158-54-92</a>.
+          Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>, <a href="tel:+79381613848" style="text-decoration: underline;">+7 (938) 161-38-48</a> или <a href="tel:+79491585492" style="text-decoration: underline;">+7 (949) 158-54-92</a>.
         </div>
       </form>
     </div>
@@ -1165,6 +1167,7 @@
       </div>
       <div style="display: flex; gap: 12px; flex-wrap: wrap;">
         <a href="tel:+79397775556" class="btn btn-gold">+7 (939) 777-55-56</a>
+        <a href="tel:+79381613848" class="btn btn-outline-light">+7 (938) 161-38-48</a>
         <a href="tel:+79491585492" class="btn btn-outline-light">+7 (949) 158-54-92</a>
         <a href="https://t.me/+79397775556" target="_blank" rel="noopener" class="btn btn-tg">Telegram</a>
         <a href="https://wa.me/79397775556" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
@@ -1185,6 +1188,7 @@
     <div>
       <h4>Контакты 24/7</h4>
       <p>Телефон (РФ): <a href="tel:+79397775556">+7 (939) 777-55-56</a></p>
+      <p>Телефон (РФ, доп.): <a href="tel:+79381613848">+7 (938) 161-38-48</a></p>
       <p>Телефон (ДНР): <a href="tel:+79491585492">+7 (949) 158-54-92</a></p>
       <p>Telegram: <a href="https://t.me/+79397775556" target="_blank" rel="noopener">+7 (939) 777-55-56</a></p>
       <p>WhatsApp: <a href="https://wa.me/79397775556" target="_blank" rel="noopener">+7 (939) 777-55-56</a></p>
@@ -1334,7 +1338,7 @@
           statusEl.style.background = '#dcfce7';
           statusEl.style.borderColor = '#86efac';
           statusEl.style.color = '#14532d';
-          statusEl.innerHTML = 'Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a> или <a href="tel:+79491585492" style="text-decoration: underline;">+7 (949) 158-54-92</a>.';
+          statusEl.innerHTML = 'Заявка принята! Диспетчер уже рассчитывает маршрут и перезвонит Вам в течение 5 минут. Для срочного выезда звоните: <a href="tel:+79397775556" style="text-decoration: underline;">+7 (939) 777-55-56</a>, <a href="tel:+79381613848" style="text-decoration: underline;">+7 (938) 161-38-48</a> или <a href="tel:+79491585492" style="text-decoration: underline;">+7 (949) 158-54-92</a>.';
           statusEl.style.display = 'block';
           form.reset();
         } else {
@@ -1350,6 +1354,7 @@
             '<a href="' + waUrl + '" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Отправить в WhatsApp</a>' +
             '<a href="' + tgUrl + '" target="_blank" rel="noopener" class="btn btn-tg btn-sm">Отправить в Telegram</a>' +
             '<a href="tel:+79397775556" class="btn btn-gold btn-sm">Позвонить +7 (939) 777-55-56</a>' +
+            '<a href="tel:+79381613848" class="btn btn-outline-dark btn-sm">+7 (938) 161-38-48</a>' +
           '</div>';
         statusEl.style.display = 'block';
         statusEl.querySelectorAll('a').forEach(function (link) {
